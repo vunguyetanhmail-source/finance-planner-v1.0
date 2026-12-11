@@ -1,0 +1,21 @@
+# AI_LOG – Nhật ký sử dụng AI
+
+> Mức AI của bài này: Mức 3 (AI cộng tác).
+> Khai báo trung thực không bị trừ điểm. Không khai báo = vi phạm liêm chính học thuật.
+
+| Ngày | Công cụ | Việc nhờ AI | Prompt (tóm tắt) | Kết quả dùng thế nào | Mình đã kiểm chứng / sửa gì | Commit/PR |
+|---|---|---|---|---|---|---|
+
+## Tự đánh giá cuối bài
+
+- Phần mình tự làm hoàn toàn:
+- Phần AI giúp nhiều nhất và mình đã hiểu nó thế nào:
+- Một lần AI sai và cách mình phát hiện:
+
+| 2026-12-11 | ChatGPT | Hướng dẫn khởi tạo Next.js và Git | Giải thích quy trình khởi tạo dự án theo yêu cầu PHY10615 | Thực hiện khởi tạo project trên máy local | Kiểm tra Next.js 16.4.6, lint, build và localhost; tắt Cache Components và Partial Prefetching theo slide tuần 7 | Chưa commit |
+
+| 2026-12-11 | ChatGPT | Thiết lập testing và CI | Giải thích lint, typecheck, Vitest, unit test và GitHub Actions | Thiết lập scripts, calculateBalance, 4 unit test và CI workflow | Xử lý ERESOLVE do @types/node không tương thích; cố tình đổi phép trừ thành phép cộng khiến 3 test fail, khôi phục thì 4 test pass; lint, typecheck và build thành công | Chưa commit/push |
+
+| 2026-12-11 | ChatGPT | FP1.1 — Database Connection | Hướng dẫn kết nối Neon, thiết lập Prisma ORM 7 và xử lý lỗi dependency | Cấu hình .env, prisma.config.ts; cài Prisma 7.10.1 và sử dụng overrides để cập nhật effect lên 3.22.1 | Kiểm tra phiên bản dependencies, Prisma validate, direct và pooled connection thành công; sửa lỗi PowerShell; npm audit giảm từ 3 cảnh báo High xuống 0 | Chưa commit/push |
+
+| 2026-12-11 | ChatGPT | FP1.2 — Database Schema & Migration | Hướng dẫn thiết kế ERD, Prisma schema, migration và Prisma Client theo đề bài | Khai báo enum, model, quan hệ, index; tạo migration, sinh Prisma Client, thiết lập lib/prisma.ts và cập nhật CI | Prisma validate thành công; 1 migration đã đồng bộ với Neon; sửa cấu trúc YAML; kiểm tra .gitignore; lint, typecheck, 4 unit test và build đều đạt; npm audit báo 0 vulnerabilities | Đã commit |
