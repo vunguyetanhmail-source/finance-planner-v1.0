@@ -8,7 +8,7 @@ tiết kiệm.
 
 ## Tiến độ
 
-Milestone hiện tại: FP1 – Database & Read-only Dashboard.
+Milestone hiện tại: FP2 – Transaction Management.
 
 ## Công nghệ
 
@@ -92,10 +92,18 @@ npm audit
 
 ### FP2 – Transactions
 
-- [ ] CRUD giao dịch.
-- [ ] Server Actions.
-- [ ] Validation bằng Zod.
-- [ ] Bộ lọc lưu trên URL.
+### FP2 – Transactions
+
+- [x] CRUD giao dịch.
+- [x] Server Actions.
+- [x] Validation bằng Zod 4 phía server.
+- [x] Hiển thị lỗi dưới từng trường.
+- [x] Hộp xác nhận xóa giao dịch.
+- [x] Bộ lọc thời gian, loại và danh mục.
+- [x] Trạng thái bộ lọc lưu trên URL.
+- [x] Lọc dữ liệu phía server.
+- [x] Thông báo bằng Sonner.
+- [x] Unit test cho logic và validation.
 
 ### FP3 – Authentication
 
@@ -134,16 +142,20 @@ Người dùng demo chưa có chức năng đăng nhập.
 - Sử dụng ID cố định và skipDuplicates cho seed data.
 - Sử dụng Server Component để truy vấn database.
 - Giới hạn truy vấn nghiệp vụ theo userId.
-- Sử dụng npm overrides cho effect@3.22.1 để xử lý
-  cảnh báo bảo mật dependency mà vẫn giữ Prisma 7.
+- Sử dụng npm overrides cho effect@3.22.1 để xử lý cảnh báo bảo mật dependency mà vẫn giữ Prisma 7.
+- Sử dụng Zod 4 để kiểm tra dữ liệu tại runtime.
+- Sử dụng Server Actions cho các thao tác ghi.
+- Sử dụng updateMany/deleteMany với id và userId.
+- Lưu trạng thái bộ lọc bằng URL searchParams.
+- Xác định khoảng thời gian theo múi giờ UTC+7.
+- Sử dụng Sonner cho thông báo kết quả thao tác.
 
 ## Giới hạn hiện tại
 
-- Dashboard chỉ đọc dữ liệu demo.
+- Dashboard và giao dịch hiện sử dụng người dùng demo.
 - Chưa có xác thực và phân quyền theo session.
-- Chưa triển khai production công khai.
-- Dữ liệu seed sử dụng tháng 11 và 12 năm 2026.
-- Seed không ghi đè các bản ghi mẫu đã tồn tại.
+- Chưa có Route Handler được bảo vệ bằng authentication.
+- Không sử dụng phiên bản FP2 công khai để lưu dữ liệu cá nhân.
 
 ## Nhật ký sử dụng AI
 

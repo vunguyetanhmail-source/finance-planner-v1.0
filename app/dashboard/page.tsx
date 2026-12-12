@@ -1,4 +1,5 @@
-import { calculateBalance, formatVND } from "@/lib/finance";
+import { calculateBalance, formatVND, spendingByCategory } from "@/lib/finance";
+
 
 export const dynamic = "force-dynamic"; // Yêu cầu Next.js render route tại thời điểm có request, thay vì tạo sẵn một phiên bản dashboard tĩnh trong quá trình build.
 
@@ -40,36 +41,39 @@ export default async function DashboardPage() {
     );
   }
 
-  const [income, expense, expensesByCategory] =
-    await Promise.all([
-      prisma.transaction.aggregate({
-        where: {
-          userId: user.id,
-          type: "INCOME",
-        },
-        _sum: { amount: true },
-      }),
+  const [income, expense, expenseTransactions] =
+  await Promise.all([
+    prisma.transaction.aggregate({
+      where: {
+        userId: user.id,
+        type: "INCOME",
+      },
+      _sum: { amount: true },
+    }),
 
-      prisma.transaction.aggregate({
-        where: {
-          userId: user.id,
-          type: "EXPENSE",
-        },
-        _sum: { amount: true },
-      }),
+    prisma.transaction.aggregate({
+      where: {
+        userId: user.id,
+        type: "EXPENSE",
+      },
+      _sum: { amount: true },
+    }),
 
-      prisma.transaction.groupBy({
-        by: ["category"],
-        where: {
-          userId: user.id,
-          type: "EXPENSE",
-        },
-        _sum: { amount: true },
-        orderBy: {
-          _sum: { amount: "desc" },
-        },
-      }),
-    ]);
+    prisma.transaction.findMany({
+      where: {
+        userId: user.id,
+        type: "EXPENSE",
+      },
+      select: {
+        type: true,
+        category: true,
+        amount: true,
+      },
+    }),
+  ]);
+
+const expensesByCategory =
+  spendingByCategory(expenseTransactions);
 
   const totalIncome = income._sum.amount ?? 0; // Toán tử ?? sử dụng giá trị mặc định khi biểu thức bên trái là null hoặc undefined. Khi tài khoản chưa có giao dịch, dashboard cần hiển thị 0 ₫, không phải null.
   const totalExpense = expense._sum.amount ?? 0;
@@ -141,7 +145,7 @@ export default async function DashboardPage() {
                   {CATEGORY_LABELS[item.category]}
                 </span>
                 <span className="font-medium tabular-nums">
-                  {formatVND(item._sum.amount ?? 0)}
+                  {formatVND(item.amount)}
                 </span>
               </li>
             ))}
