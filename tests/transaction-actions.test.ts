@@ -10,6 +10,8 @@ const mocks = vi.hoisted(() => ({
   findUniqueOrThrow: vi.fn(),
   create: vi.fn(),
   revalidatePath: vi.fn(),
+  updateMany: vi.fn(),
+  deleteMany: vi.fn(),
 }));
 
 vi.mock("../lib/prisma", () => ({
@@ -19,6 +21,8 @@ vi.mock("../lib/prisma", () => ({
     },
     transaction: {
       create: mocks.create,
+      updateMany: mocks.updateMany,
+      deleteMany: mocks.deleteMany,
     },
   },
 }));
@@ -27,7 +31,7 @@ vi.mock("next/cache", () => ({
   revalidatePath: mocks.revalidatePath,
 }));
 
-import { createTransaction } from "../app/transactions/actions";
+import { createTransaction, updateTransaction, deleteTransaction } from "../app/transactions/actions";
 
 function makeFormData() {
   const formData = new FormData();
@@ -51,6 +55,10 @@ beforeEach(() => {
   mocks.create.mockResolvedValue({
     id: "transaction-1",
   });
+
+  mocks.updateMany.mockResolvedValue({ count: 1 });
+
+  mocks.deleteMany.mockResolvedValue({ count: 1 });
 });
 
 describe("createTransaction", () => {
@@ -138,4 +146,134 @@ describe("createTransaction", () => {
     expect(mocks.revalidatePath)
       .not.toHaveBeenCalled();
   });
+});
+
+function makeExistingTransactionFormData() {
+  const formData = makeFormData();
+  formData.set("id", "transaction-1");
+
+  return formData;
+}
+
+describe("updateTransaction", () => {
+  it("rejects invalid transaction values", async () => {
+    const formData = makeExistingTransactionFormData();
+    formData.set("amount", "-100");
+
+    const result = await updateTransaction({}, formData);
+
+    expect(result.ok).toBe(false);
+    expect(result.errors?.amount).toBeDefined();
+    expect(mocks.updateMany).not.toHaveBeenCalled();
+  });
+
+  it("updates only a transaction belonging to the demo user", async () => {
+    const formData = makeExistingTransactionFormData();
+    formData.set("amount", "80000");
+    formData.set("userId", "another-user");
+
+    const result = await updateTransaction({}, formData);
+
+    expect(result.ok).toBe(true);
+
+    expect(mocks.updateMany).toHaveBeenCalledWith({
+      where: {
+        id: "transaction-1",
+        userId: "demo-user",
+      },
+      data: expect.objectContaining({
+        amount: 80000,
+      }),
+    });
+
+    expect(mocks.revalidatePath)
+      .toHaveBeenCalledWith("/transactions");
+
+    expect(mocks.revalidatePath)
+      .toHaveBeenCalledWith("/dashboard");
+  });
+});
+
+describe("deleteTransaction", () => {
+  it("deletes only a transaction belonging to the demo user", async () => {
+    const formData = makeExistingTransactionFormData();
+    formData.set("userId", "another-user");
+
+    const result = await deleteTransaction({}, formData);
+
+    expect(result.ok).toBe(true);
+
+    expect(mocks.deleteMany).toHaveBeenCalledWith({
+      where: {
+        id: "transaction-1",
+        userId: "demo-user",
+      },
+    });
+
+    expect(mocks.revalidatePath)
+      .toHaveBeenCalledWith("/transactions");
+
+    expect(mocks.revalidatePath)
+      .toHaveBeenCalledWith("/dashboard");
+  });
+});
+
+describe("update and delete safeguards", () => {
+  const cases = [
+    {
+      name: "update",
+      action: updateTransaction,
+      operation: mocks.updateMany,
+    },
+    {
+      name: "delete",
+      action: deleteTransaction,
+      operation: mocks.deleteMany,
+    },
+  ];
+
+  it.each(cases)(
+    "$name rejects a missing transaction ID",
+    async ({ action, operation }) => {
+      const result = await action({}, makeFormData());
+
+      expect(result.ok).toBe(false);
+      expect(operation).not.toHaveBeenCalled();
+      expect(mocks.revalidatePath).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(cases)(
+    "$name rejects transactions that do not match the query",
+    async ({ action, operation }) => {
+      operation.mockResolvedValue({ count: 0 });
+
+      const result = await action(
+        {},
+        makeExistingTransactionFormData(),
+      );
+
+      expect(result.ok).toBe(false);
+      expect(result.message).toBeDefined();
+      expect(mocks.revalidatePath).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(cases)(
+    "$name handles database errors",
+    async ({ action, operation }) => {
+      operation.mockRejectedValue(
+        new Error("Database unavailable"),
+      );
+
+      const result = await action(
+        {},
+        makeExistingTransactionFormData(),
+      );
+
+      expect(result.ok).toBe(false);
+      expect(result.message).toBeDefined();
+      expect(mocks.revalidatePath).not.toHaveBeenCalled();
+    },
+  );
 });

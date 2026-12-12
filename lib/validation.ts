@@ -54,3 +54,10 @@ export function readValues(data: FormData): Values { // lấy tên các trườn
     ]),
   );
 }
+
+export const transactionIdSchema = z
+  .string()
+  .trim()
+  .min(1, {
+    error: "ID giao dịch không hợp lệ",
+  });

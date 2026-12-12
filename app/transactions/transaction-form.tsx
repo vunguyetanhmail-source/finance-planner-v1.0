@@ -1,14 +1,15 @@
 "use client";
 
-import { useActionState } from "react"; // react hook: quản lý state đc return từ action
+import { useActionState, useId } from "react";
+import { Category } from "@/generated/prisma/enums";
+import type { FormState } from "@/lib/validation";
 
 import {
-  Category,
-} from "@/generated/prisma/enums";
+  createTransaction,
+  updateTransaction,
+} from "./actions";
 
-import { createTransaction } from "./actions";
-
-const CATEGORY_LABELS: Record<Category, string> = {
+export const CATEGORY_LABELS: Record<Category, string> = {
   FOOD: "Ăn uống",
   TRANSPORT: "Di chuyển",
   ENTERTAINMENT: "Giải trí",
@@ -17,6 +18,13 @@ const CATEGORY_LABELS: Record<Category, string> = {
   SALARY: "Lương",
   INVESTMENT: "Đầu tư",
   OTHER: "Khác",
+};
+
+type Props = {
+  transaction?: {
+    id: string;
+    values: NonNullable<FormState["values"]>;
+  };
 };
 
 function FieldError({
@@ -29,24 +37,24 @@ function FieldError({
   if (!messages?.length) return null;
 
   return (
-    <p
-      id={id}
-      role="alert"
-      className="text-sm text-red-600"
-    >
+    <p id={id} role="alert" className="text-sm text-red-600">
       {messages[0]}
     </p>
   );
 }
 
-export function TransactionForm() {
-  const [state, formAction, pending] =
-    useActionState(createTransaction, {});
+export function TransactionForm({ transaction }: Props) {
+  const editing = Boolean(transaction);
 
-  const {
-    values = {},
-    errors = {},
-  } = state;
+  const [state, formAction, pending] = useActionState(
+    editing ? updateTransaction : createTransaction,
+    {},
+  );
+
+  const prefix = useId();
+
+  const values = state.values ?? transaction?.values ?? {};
+  const errors = state.errors ?? {};
 
   const inputClass =
     "w-full rounded-lg border border-zinc-400/40 bg-transparent p-2";
@@ -57,20 +65,30 @@ export function TransactionForm() {
       className="grid gap-4 rounded-xl border border-zinc-400/30 p-5"
     >
       <h2 className="text-xl font-semibold">
-        Thêm giao dịch
+        {editing ? "Sửa giao dịch" : "Thêm giao dịch"}
       </h2>
 
+      {transaction && (
+        <input
+          type="hidden"
+          name="id"
+          value={transaction.id}
+        />
+      )}
+
       <div className="grid gap-1">
-        <label htmlFor="type">Loại giao dịch</label>
+        <label htmlFor={`${prefix}-type`}>
+          Loại giao dịch
+        </label>
 
         <select
-          id="type"
+          id={`${prefix}-type`}
           name="type"
           defaultValue={values.type ?? "EXPENSE"}
           className={inputClass}
           aria-invalid={Boolean(errors.type)}
           aria-describedby={
-            errors.type ? "type-error" : undefined
+            errors.type ? `${prefix}-type-error` : undefined
           }
         >
           <option value="EXPENSE">Chi tiêu</option>
@@ -78,16 +96,18 @@ export function TransactionForm() {
         </select>
 
         <FieldError
-          id="type-error"
+          id={`${prefix}-type-error`}
           messages={errors.type}
         />
       </div>
 
       <div className="grid gap-1">
-        <label htmlFor="amount">Số tiền (VND)</label>
+        <label htmlFor={`${prefix}-amount`}>
+          Số tiền (VND)
+        </label>
 
         <input
-          id="amount"
+          id={`${prefix}-amount`}
           name="amount"
           inputMode="numeric"
           defaultValue={values.amount ?? ""}
@@ -95,85 +115,89 @@ export function TransactionForm() {
           className={inputClass}
           aria-invalid={Boolean(errors.amount)}
           aria-describedby={
-            errors.amount ? "amount-error" : undefined
+            errors.amount ? `${prefix}-amount-error` : undefined
           }
         />
 
         <FieldError
-          id="amount-error"
+          id={`${prefix}-amount-error`}
           messages={errors.amount}
         />
       </div>
 
       <div className="grid gap-1">
-        <label htmlFor="description">Mô tả</label>
+        <label htmlFor={`${prefix}-description`}>
+          Mô tả
+        </label>
 
         <input
-          id="description"
+          id={`${prefix}-description`}
           name="description"
           defaultValue={values.description ?? ""}
-          placeholder="Ăn trưa"
           className={inputClass}
           aria-invalid={Boolean(errors.description)}
           aria-describedby={
             errors.description
-              ? "description-error"
+              ? `${prefix}-description-error`
               : undefined
           }
         />
 
         <FieldError
-          id="description-error"
+          id={`${prefix}-description-error`}
           messages={errors.description}
         />
       </div>
 
       <div className="grid gap-1">
-        <label htmlFor="category">Danh mục</label>
+        <label htmlFor={`${prefix}-category`}>
+          Danh mục
+        </label>
 
         <select
-          id="category"
+          id={`${prefix}-category`}
           name="category"
           defaultValue={values.category ?? "FOOD"}
           className={inputClass}
           aria-invalid={Boolean(errors.category)}
           aria-describedby={
-            errors.category ? "category-error" : undefined
+            errors.category
+              ? `${prefix}-category-error`
+              : undefined
           }
         >
           {Object.values(Category).map((category) => (
-            <option
-              key={category}
-              value={category}
-            >
+            <option key={category} value={category}>
               {CATEGORY_LABELS[category]}
             </option>
           ))}
         </select>
 
         <FieldError
-          id="category-error"
+          id={`${prefix}-category-error`}
           messages={errors.category}
         />
       </div>
 
       <div className="grid gap-1">
-        <label htmlFor="date">Ngày giao dịch</label>
+        <label htmlFor={`${prefix}-date`}>
+          Ngày giao dịch
+        </label>
 
         <input
-          id="date"
+          id={`${prefix}-date`}
           name="date"
           type="date"
           defaultValue={values.date ?? ""}
           className={inputClass}
           aria-invalid={Boolean(errors.date)}
           aria-describedby={
-            errors.date ? "date-error" : undefined
+            errors.date ? `${prefix}-date-error` : undefined
           }
         />
 
         <FieldError
-          id="date-error"
+          id={`${prefix}-date-error`}
           messages={errors.date}
         />
       </div>
@@ -183,17 +207,17 @@ export function TransactionForm() {
         disabled={pending}
         className="rounded-lg bg-blue-700 p-3 font-medium text-white disabled:opacity-50"
       >
-        {pending ? "Đang thêm..." : "Thêm giao dịch"}
+        {pending
+          ? "Đang xử lý..."
+          : editing
+            ? "Lưu thay đổi"
+            : "Thêm giao dịch"}
       </button>
 
       {state.message && (
         <p
           role={state.ok ? "status" : "alert"}
-          className={
-            state.ok
-              ? "text-green-600"
-              : "text-red-600"
-          }
+          className={state.ok ? "text-green-600" : "text-red-600"}
         >
           {state.message}
         </p>
