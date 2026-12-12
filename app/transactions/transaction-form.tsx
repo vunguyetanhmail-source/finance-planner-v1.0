@@ -1,6 +1,8 @@
 "use client";
 
-import { useActionState, useId } from "react";
+import { useActionState, useId, useEffect } from "react";
+import { toast } from "sonner";
+
 import { Category } from "@/generated/prisma/enums";
 import type { FormState } from "@/lib/validation";
 
@@ -50,6 +52,18 @@ export function TransactionForm({ transaction }: Props) {
     editing ? updateTransaction : createTransaction,
     {},
   );
+
+  useEffect(() => {
+  if (state.message) {
+    if (state.ok) {
+      toast.success(state.message);
+    } else {
+      toast.error(state.message);
+    }
+  } else if (state.errors) {
+    toast.error("Vui lòng kiểm tra dữ liệu đã nhập.");
+  }
+}, [state]);
 
   const prefix = useId();
 

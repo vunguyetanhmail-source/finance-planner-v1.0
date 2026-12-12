@@ -5,6 +5,11 @@ const vnd = new Intl.NumberFormat("vi-VN", {
   maximumFractionDigits: 0,
 });
 
+import type {
+  Category,
+  TransactionType,
+} from "../generated/prisma/enums";
+
 export function formatVND(amount: number): string {
   return vnd.format(amount);
 }
@@ -44,4 +49,38 @@ export function getDateRange( // xác định date theo time VN
       Date.UTC(year, month + 1, 1) - VN_OFFSET_MS,
     ),
   };
+}
+
+type SpendingTransaction = {
+  type: TransactionType;
+  category: Category;
+  amount: number;
+};
+
+export function spendingByCategory(
+  transactions: readonly SpendingTransaction[],
+) {
+  const totals = new Map<Category, number>();
+
+  for (const transaction of transactions) {
+    if (transaction.type !== "EXPENSE") {
+      continue;
+    }
+
+    const current =
+      totals.get(transaction.category) ?? 0;
+
+    totals.set(
+      transaction.category,
+      current + transaction.amount,
+    );
+  }
+
+  return Array.from(
+    totals,
+    ([category, amount]) => ({
+      category,
+      amount,
+    }),
+  ).sort((a, b) => b.amount - a.amount);
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, useEffect } from "react";
+import { toast } from "sonner";
 
 import type {
   Category,
@@ -34,6 +35,16 @@ export function TransactionList({
 
   const [state, deleteAction, pending] =
     useActionState(deleteTransaction, {});
+
+  useEffect(() => {
+  if (!state.message) return;
+
+  if (state.ok) {
+    toast.success(state.message);
+  } else {
+    toast.error(state.message);
+  }
+}, [state]);
 
   return (
     <section className="rounded-xl border border-zinc-400/30 p-5">
