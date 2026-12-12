@@ -1,11 +1,18 @@
 import Link from "next/link";
-
+import { getDateRange } from "@/lib/finance";
+import { transactionFilterSchema } from "@/lib/validation";
 import { TransactionForm } from "./transaction-form";
 import { TransactionList } from "./transaction-list";
+import { TransactionFilters } from "./transaction-filters";
 
 export const dynamic = "force-dynamic";
 
-export default async function TransactionsPage() {
+export default async function TransactionsPage({
+  searchParams,
+}: PageProps<"/transactions">) {
+  const filter = transactionFilterSchema
+  .catch({ range: "this-month" }) // xử lý trường hợp người dùng nhập URL có tham số không hợp lệ
+  .parse(await searchParams);
   const { prisma } = await import("@/lib/prisma");
 
   const demo = await prisma.user.findUnique({
@@ -26,9 +33,13 @@ export default async function TransactionsPage() {
     );
   }
 
-  const transactions = await prisma.transaction.findMany({
+  const transactions =
+  await prisma.transaction.findMany({
     where: {
-      userId: demo.id,
+      userId: demo.id, // đk giới hạn dữ liệu theo người dùng khi bổ sung bộ lọc
+      date: getDateRange(filter.range),
+      type: filter.type,
+      category: filter.category,
     },
     orderBy: [
       { date: "desc" },
@@ -53,6 +64,8 @@ export default async function TransactionsPage() {
       </header>
 
       <TransactionForm />
+
+      <TransactionFilters {...filter} />
 
       <TransactionList
         transactions={transactions.map((transaction) => ({

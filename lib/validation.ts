@@ -61,3 +61,21 @@ export const transactionIdSchema = z
   .min(1, {
     error: "ID giao dịch không hợp lệ",
   });
+
+  export const RANGES = [
+  "this-month",
+  "last-month",
+  "all",
+] as const;
+
+export const transactionFilterSchema = z.object({
+  range: z.enum(RANGES).default("this-month"),
+
+  type: z.enum(TransactionType).optional(),
+
+  category: z.enum(Category).optional(),
+});
+
+export type Filters = z.infer<
+  typeof transactionFilterSchema
+>;
