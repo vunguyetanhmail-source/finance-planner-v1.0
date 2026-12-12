@@ -1,36 +1,150 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Finance Planner
 
-## Getting Started
+Đồ án cá nhân môn PHY10615 – Phát triển ứng dụng web.
 
-First, run the development server:
+Finance Planner là ứng dụng web quản lý tài chính cá nhân,
+hỗ trợ theo dõi thu chi, phân tích chi tiêu và lập mục tiêu
+tiết kiệm.
+
+## Tiến độ
+
+Milestone hiện tại: FP1 – Database & Read-only Dashboard.
+
+## Công nghệ
+
+- Next.js 16.4.6 – App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- PostgreSQL – Neon
+- Prisma ORM 7.10.1
+- Node.js 24
+- Vitest 5.1.2
+- GitHub Actions
+
+## Chạy dự án trên máy local
+
+### 1. Clone repository
+
+```bash
+git clone https://github.com/vunguyetanhmail-source/finance-planner-v1.0.git
+cd finance-planner-v1.0
+```
+
+### 2. Cài đặt dependencies
+
+```bash
+npm ci
+```
+
+### 3. Cấu hình biến môi trường
+
+Tạo file .env từ .env.example và điền thông tin
+kết nối PostgreSQL của môi trường phát triển.
+
+| Biến | Mục đích |
+|---|---|
+| DATABASE_URL | Kết nối pooled dành cho ứng dụng |
+| DATABASE_URL_UNPOOLED | Kết nối trực tiếp cho Prisma CLI |
+
+Không commit file .env lên GitHub.
+
+### 4. Thiết lập database
+
+Chỉ thực hiện trên database development.
+
+```bash
+npx prisma migrate dev
+npx prisma generate
+npx prisma db seed
+```
+
+### 5. Khởi động ứng dụng
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Dashboard: http://localhost:3000/dashboard
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Kiểm thử
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm audit
+```
 
-## Learn More
+## Checklist tính năng
 
-To learn more about Next.js, take a look at the following resources:
+### FP1 – Database
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [x] Kết nối PostgreSQL trên Neon.
+- [x] Prisma schema và migration.
+- [x] Seed 30 giao dịch trong hai tháng.
+- [x] Seed 3 món wishlist.
+- [x] Dashboard chỉ đọc.
+- [x] Hiển thị tổng thu, tổng chi và số dư.
+- [x] Hiển thị chi tiêu theo danh mục.
+- [x] Định dạng tiền VND.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### FP2 – Transactions
 
-## Deploy on Vercel
+- [ ] CRUD giao dịch.
+- [ ] Server Actions.
+- [ ] Validation bằng Zod.
+- [ ] Bộ lọc lưu trên URL.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### FP3 – Authentication
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Đăng ký và đăng nhập bằng email/mật khẩu.
+- [ ] Đăng nhập bằng GitHub.
+- [ ] Phân quyền dữ liệu theo người dùng.
+- [ ] API giao dịch được bảo vệ.
+
+### Final
+
+- [ ] CRUD wishlist.
+- [ ] Biểu đồ chi tiêu.
+- [ ] Tiến độ tiết kiệm.
+- [ ] Thông báo mốc tiết kiệm.
+- [ ] Tính năng mở rộng.
+- [ ] Light/Dark mode.
+- [ ] Component test.
+- [ ] Triển khai Vercel production.
+
+## Dữ liệu mẫu
+
+- Người dùng: demo@phy10615.vn
+- Số giao dịch: 30
+- Số món wishlist: 3
+- Tổng thu: 14.000.000 VND
+- Tổng chi: 7.250.000 VND
+- Số dư: 6.750.000 VND
+
+Đây là dữ liệu giả lập, không phải dữ liệu tài chính thật.
+Người dùng demo chưa có chức năng đăng nhập.
+
+## Quyết định kỹ thuật
+
+- Sử dụng số nguyên để lưu tiền VND.
+- Sử dụng Prisma Client singleton.
+- Sử dụng ID cố định và skipDuplicates cho seed data.
+- Sử dụng Server Component để truy vấn database.
+- Giới hạn truy vấn nghiệp vụ theo userId.
+- Sử dụng npm overrides cho effect@3.22.1 để xử lý
+  cảnh báo bảo mật dependency mà vẫn giữ Prisma 7.
+
+## Giới hạn hiện tại
+
+- Dashboard chỉ đọc dữ liệu demo.
+- Chưa có xác thực và phân quyền theo session.
+- Chưa triển khai production công khai.
+- Dữ liệu seed sử dụng tháng 11 và 12 năm 2026.
+- Seed không ghi đè các bản ghi mẫu đã tồn tại.
+
+## Nhật ký sử dụng AI
+
+Xem [AI_LOG.md](./AI_LOG.md).
