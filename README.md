@@ -54,6 +54,8 @@ kết nối PostgreSQL của môi trường phát triển.
 | BETTER_AUTH_SECRET | Khóa bí mật phục vụ xác thực |
 | BETTER_AUTH_URL | Địa chỉ gốc của ứng dụng |
 | DEMO_PASSWORD | Mật khẩu dành riêng cho tài khoản demo |
+| GITHUB_CLIENT_ID | Định danh GitHub OAuth App |
+| GITHUB_CLIENT_SECRET | Khóa bí mật GitHub OAuth App |
 
 Không commit file .env lên GitHub.
 
@@ -122,9 +124,10 @@ npm audit
 - [x] Prisma Auth schema và migration.
 - [x] Auth Route Handler.
 - [x] Bổ sung credential cho tài khoản demo.
-- [ ] Đăng ký và đăng nhập bằng email/mật khẩu.
-- [ ] Đăng nhập bằng GitHub.
-- [ ] Hiển thị tên người dùng và đăng xuất.
+- [x] Đăng ký và đăng nhập bằng email/mật khẩu.
+- [x] Đăng nhập bằng GitHub.
+- [x] Hiển thị tên người dùng và đăng xuất.
+- [x] Liên kết tài khoản GitHub với tài khoản hiện có.
 - [ ] Data Access Layer – requireUser().
 - [ ] Phân quyền dữ liệu theo người dùng.
 - [ ] API giao dịch được bảo vệ.
