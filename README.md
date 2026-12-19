@@ -3,14 +3,17 @@
 Đồ án cá nhân môn PHY10615 – Phát triển ứng dụng web.
 
 Finance Planner là ứng dụng web quản lý tài chính cá nhân,
-hỗ trợ theo dõi thu chi, phân tích chi tiêu và lập mục tiêu
-tiết kiệm.
+hỗ trợ theo dõi thu chi, phân tích chi tiêu và lập mục tiêu tiết kiệm.
 
 ## Tiến độ
 
 Milestone hiện tại: FP3 – Authentication & Authorization.
 
-Đang triển khai: FP3.1 – Authentication Foundation.
+- FP1: Database & Dashboard.
+- FP2: Transaction Management.
+- FP3: Authentication & Authorization.
+- Final: Wishlist, biểu đồ và tính năng mở rộng.
+
 ## Công nghệ
 
 - Next.js 16.4.6 – App Router
@@ -19,13 +22,12 @@ Milestone hiện tại: FP3 – Authentication & Authorization.
 - Tailwind CSS 4
 - PostgreSQL – Neon
 - Prisma ORM 7.10.1
+- Better Auth 1.7.30
+- Zod 4
+- Sonner
 - Node.js 24
 - Vitest 5.1.2
 - GitHub Actions
-- Zod 4
-- Sonner 2
-- Better Auth 1.7.30
-- Better Auth Prisma Adapter 1.7.30
 
 ## Chạy dự án trên máy local
 
@@ -44,24 +46,35 @@ npm ci
 
 ### 3. Cấu hình biến môi trường
 
-Tạo file .env từ .env.example và điền thông tin
-kết nối PostgreSQL của môi trường phát triển.
+Tạo file `.env` dựa trên `.env.example`.
 
 | Biến | Mục đích |
 |---|---|
-| DATABASE_URL | Kết nối pooled dành cho ứng dụng |
+| DATABASE_URL | Kết nối pooled tới PostgreSQL |
 | DATABASE_URL_UNPOOLED | Kết nối trực tiếp cho Prisma CLI |
-| BETTER_AUTH_SECRET | Khóa bí mật phục vụ xác thực |
-| BETTER_AUTH_URL | Địa chỉ gốc của ứng dụng |
-| DEMO_PASSWORD | Mật khẩu dành riêng cho tài khoản demo |
-| GITHUB_CLIENT_ID | Định danh GitHub OAuth App |
-| GITHUB_CLIENT_SECRET | Khóa bí mật GitHub OAuth App |
+| BETTER_AUTH_SECRET | Secret của hệ thống xác thực |
+| BETTER_AUTH_URL | Base URL của ứng dụng |
+| DEMO_PASSWORD | Mật khẩu dùng khi thiết lập tài khoản demo |
+| GITHUB_CLIENT_ID | Client ID của GitHub OAuth App |
+| GITHUB_CLIENT_SECRET | Client Secret của GitHub OAuth App |
 
-Không commit file .env lên GitHub.
+Đối với môi trường local:
+
+```env
+BETTER_AUTH_URL=http://localhost:3000
+```
+
+Cấu hình callback URL của GitHub OAuth App:
+
+```text
+http://localhost:3000/api/auth/callback/github
+```
+
+Không commit file `.env` hoặc các secret lên GitHub.
 
 ### 4. Thiết lập database
 
-Chỉ thực hiện trên database development.
+Chỉ chạy các lệnh sau trên database development.
 
 ```bash
 npx prisma migrate dev
@@ -76,7 +89,37 @@ npx tsx prisma/seed-demo-auth.ts
 npm run dev
 ```
 
-Dashboard: http://localhost:3000/dashboard
+- Đăng nhập: http://localhost:3000/login
+- Dashboard: http://localhost:3000/dashboard
+- Giao dịch: http://localhost:3000/transactions
+
+## Tài khoản demo
+
+- Email: demo@phy10615.vn
+- Mật khẩu: cấu hình qua DEMO_PASSWORD khi thiết lập demo credential.
+
+Dữ liệu demo là dữ liệu giả lập, không phải dữ liệu tài chính thật.
+
+## API
+
+### GET /api/transactions
+
+Trả về danh sách giao dịch thuộc người dùng đang đăng nhập.
+
+Tham số URL:
+
+| Tham số | Giá trị |
+|---|---|
+| range | this-month, last-month, all |
+| type | INCOME, EXPENSE |
+| category | Danh mục hợp lệ |
+
+HTTP status:
+
+- 200: Thành công.
+- 400: Bộ lọc không hợp lệ.
+- 401: Chưa đăng nhập.
+- 500: Lỗi phía server.
 
 ## Kiểm thử
 
@@ -88,49 +131,44 @@ npm run build
 npm audit
 ```
 
+Kết quả kiểm thử local FP3: 67/67 test passed.
+
 ## Checklist tính năng
 
 ### FP1 – Database
 
-- [x] Kết nối PostgreSQL trên Neon.
+- [x] PostgreSQL trên Neon.
 - [x] Prisma schema và migration.
-- [x] Seed 30 giao dịch trong hai tháng.
-- [x] Seed 3 món wishlist.
+- [x] Seed dữ liệu mẫu.
 - [x] Dashboard chỉ đọc.
-- [x] Hiển thị tổng thu, tổng chi và số dư.
-- [x] Hiển thị chi tiêu theo danh mục.
+- [x] Tổng thu, tổng chi và số dư.
+- [x] Chi tiêu theo danh mục.
 - [x] Định dạng tiền VND.
-
-### FP2 – Transactions
 
 ### FP2 – Transactions
 
 - [x] CRUD giao dịch.
 - [x] Server Actions.
-- [x] Validation bằng Zod 4 phía server.
-- [x] Hiển thị lỗi dưới từng trường.
-- [x] Hộp xác nhận xóa giao dịch.
-- [x] Bộ lọc thời gian, loại và danh mục.
-- [x] Trạng thái bộ lọc lưu trên URL.
-- [x] Lọc dữ liệu phía server.
+- [x] Validation phía server bằng Zod.
+- [x] Hiển thị lỗi validation.
+- [x] Xác nhận xóa giao dịch.
+- [x] Bộ lọc theo thời gian, loại và danh mục.
+- [x] Lưu trạng thái lọc trên URL.
 - [x] Thông báo bằng Sonner.
-- [x] Unit test cho logic và validation.
-
-### FP3 – Authentication
+- [x] Unit test.
 
 ### FP3 – Authentication & Authorization
 
-- [x] Tích hợp Better Auth 1.7.
-- [x] Prisma Auth schema và migration.
-- [x] Auth Route Handler.
-- [x] Bổ sung credential cho tài khoản demo.
 - [x] Đăng ký và đăng nhập bằng email/mật khẩu.
 - [x] Đăng nhập bằng GitHub.
-- [x] Hiển thị tên người dùng và đăng xuất.
-- [x] Liên kết tài khoản GitHub với tài khoản hiện có.
-- [ ] Data Access Layer – requireUser().
-- [ ] Phân quyền dữ liệu theo người dùng.
-- [ ] API giao dịch được bảo vệ.
+- [x] Liên kết tài khoản GitHub.
+- [x] Quản lý session và đăng xuất.
+- [x] Data Access Layer.
+- [x] Bảo vệ Dashboard và Transactions.
+- [x] Phân quyền dữ liệu theo userId từ session.
+- [x] Chống IDOR khi sửa và xóa giao dịch.
+- [x] Protected API Route Handler.
+- [x] Kiểm thử bảo mật bằng hai tài khoản.
 
 ### Final
 
@@ -143,51 +181,29 @@ npm audit
 - [ ] Component test.
 - [ ] Triển khai Vercel production.
 
-## Dữ liệu mẫu
-
-- Người dùng: demo@phy10615.vn
-- Số giao dịch: 30
-- Số món wishlist: 3
-- Tổng thu: 14.000.000 VND
-- Tổng chi: 7.250.000 VND
-- Số dư: 6.750.000 VND
-
-Đây là dữ liệu giả lập, không phải dữ liệu tài chính thật.
-Tài khoản demo đã được tạo credential bằng Better Auth.
-Luồng đăng nhập thực tế sẽ được kiểm chứng tại FP3.2.
 ## Quyết định kỹ thuật
 
 - Sử dụng số nguyên để lưu tiền VND.
 - Sử dụng Prisma Client singleton.
-- Sử dụng ID cố định và skipDuplicates cho seed data.
+- Sử dụng seed data có ID cố định để tránh trùng dữ liệu.
 - Sử dụng Server Component để truy vấn database.
-- Giới hạn truy vấn nghiệp vụ theo userId.
-- Sử dụng npm overrides cho effect@3.22.1 để xử lý cảnh báo bảo mật dependency mà vẫn giữ Prisma 7.
-- Sử dụng Zod 4 để kiểm tra dữ liệu tại runtime.
-- Sử dụng Server Actions cho các thao tác ghi.
+- Sử dụng Server Actions cho thao tác ghi.
+- Validate input bằng Zod phía server.
+- Sử dụng Better Auth để xác thực người dùng.
+- Tập trung logic kiểm tra session trong Data Access Layer.
+- Mọi truy vấn giao dịch giới hạn theo userId từ session.
 - Sử dụng updateMany/deleteMany với id và userId.
 - Lưu trạng thái bộ lọc bằng URL searchParams.
-- Xác định khoảng thời gian theo múi giờ UTC+7.
-- Sử dụng Sonner cho thông báo kết quả thao tác.
-- Sử dụng Better Auth với Prisma Adapter để quản lý xác thực và session.
-- Giữ nguyên bảng User và các quan hệ dữ liệu khi mở rộng schema xác thực.
-- Review migration SQL trước khi áp dụng vào database.
-- Sử dụng cơ chế băm mật khẩu của Better Auth.
-- Tách script tạo demo credential khỏi script seed dữ liệu nghiệp vụ.
-- Sử dụng dynamic import trong Auth Route Handler để tránh khởi tạo database không cần thiết khi build.
+- Xử lý khoảng thời gian theo múi giờ UTC+7.
+- Sử dụng Sonner cho thông báo.
+- API dữ liệu cá nhân sử dụng Cache-Control: private, no-store.
 
 ## Giới hạn hiện tại
 
-- Dashboard và giao dịch hiện sử dụng người dùng demo.
-- Chưa có xác thực và phân quyền theo session.
-- Chưa có Route Handler được bảo vệ bằng authentication.
-- Không sử dụng phiên bản FP2 công khai để lưu dữ liệu cá nhân.
-- Đã tích hợp nền tảng Better Auth nhưng chưa hoàn thiện giao diện đăng nhập.
-- Dashboard và Transactions vẫn sử dụng người dùng demo.
-- Chưa kiểm tra quyền truy cập dữ liệu theo session.
-- Chưa có Route Handler giao dịch được bảo vệ.
-- Chưa triển khai GitHub OAuth.
-- Không triển khai công khai khi chưa hoàn thiện phân quyền.
+- Wishlist chưa được triển khai đầy đủ.
+- Chưa có biểu đồ tương tác và thông báo mốc tiết kiệm.
+- Đăng nhập GitHub đã được kiểm thử ở môi trường local.
+- Chưa nghiệm thu phiên bản production trên Vercel.
 
 ## Nhật ký sử dụng AI
 
