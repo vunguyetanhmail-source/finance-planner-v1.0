@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { authClient } from "@/lib/auth-client";
+import Link from "next/link";
 
 export default function LoginPage() {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -47,7 +48,7 @@ export default function LoginPage() {
         return;
       }
 
-      window.location.replace("/login");
+      window.location.replace("/dashboard");
     } catch {
       setError("Không thể kết nối. Vui lòng thử lại.");
     } finally {
@@ -82,7 +83,7 @@ export default function LoginPage() {
   try {
     const result = await authClient.signIn.social({
       provider: "github",
-      callbackURL: "/login",
+      callbackURL: "/dashboard",
     });
 
     if (result.error) {
@@ -142,8 +143,12 @@ async function handleLinkGitHub() {
           </p>
 
           <p className="text-sm">
-            Dữ liệu tài chính sẽ được liên kết với tài khoản
-            tại bước tích hợp phân quyền.
+            <Link
+              href="/dashboard"
+              className="block rounded-lg bg-blue-700 p-3 text-center text-white"
+            >
+              Về Dashboard
+            </Link>
           </p>
 
           <button

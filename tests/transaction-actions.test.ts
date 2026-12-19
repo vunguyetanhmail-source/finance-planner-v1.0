@@ -7,7 +7,7 @@ import {
 } from "vitest";
 
 const mocks = vi.hoisted(() => ({
-  findUniqueOrThrow: vi.fn(),
+  requireUser: vi.fn(),
   create: vi.fn(),
   revalidatePath: vi.fn(),
   updateMany: vi.fn(),
@@ -16,15 +16,16 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("../lib/prisma", () => ({
   prisma: {
-    user: {
-      findUniqueOrThrow: mocks.findUniqueOrThrow,
-    },
     transaction: {
       create: mocks.create,
       updateMany: mocks.updateMany,
       deleteMany: mocks.deleteMany,
     },
   },
+}));
+
+vi.mock("../lib/dal", () => ({
+  requireUser: mocks.requireUser,
 }));
 
 vi.mock("next/cache", () => ({
@@ -48,8 +49,8 @@ function makeFormData() {
 beforeEach(() => {
   vi.resetAllMocks();
 
-  mocks.findUniqueOrThrow.mockResolvedValue({
-    id: "demo-user",
+  mocks.requireUser.mockResolvedValue({
+    id: "session-user",
   });
 
   mocks.create.mockResolvedValue({
@@ -72,26 +73,19 @@ describe("createTransaction", () => {
     expect(result.ok).toBe(false);
     expect(result.errors?.amount).toBeDefined();
 
-    expect(mocks.findUniqueOrThrow).not.toHaveBeenCalled();
+    expect(mocks.requireUser).toHaveBeenCalledTimes(1);
     expect(mocks.create).not.toHaveBeenCalled();
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
 
-  it("creates a transaction for the demo user", async () => {
+  it("creates a transaction for the session user", async () => {
     const formData = makeFormData();
 
     const result = await createTransaction({}, formData);
 
     expect(result.ok).toBe(true);
 
-    expect(mocks.findUniqueOrThrow).toHaveBeenCalledWith({
-      where: {
-        email: "demo@phy10615.vn",
-      },
-      select: {
-        id: true,
-      },
-    });
+    expect(mocks.requireUser).toHaveBeenCalledTimes(1);
 
     expect(mocks.create).toHaveBeenCalledWith({
       data: {
@@ -100,7 +94,7 @@ describe("createTransaction", () => {
         description: "Ăn trưa",
         category: "FOOD",
         date: new Date("2026-12-12T12:00:00+07:00"),
-        userId: "demo-user",
+        userId: "session-user",
       },
     });
   });
@@ -114,7 +108,7 @@ describe("createTransaction", () => {
 
     expect(mocks.create).toHaveBeenCalledWith({
       data: expect.objectContaining({
-        userId: "demo-user",
+        userId: "session-user",
       }),
     });
   });
@@ -167,7 +161,7 @@ describe("updateTransaction", () => {
     expect(mocks.updateMany).not.toHaveBeenCalled();
   });
 
-  it("updates only a transaction belonging to the demo user", async () => {
+  it("updates only a transaction belonging to the session user", async () => {
     const formData = makeExistingTransactionFormData();
     formData.set("amount", "80000");
     formData.set("userId", "another-user");
@@ -179,7 +173,7 @@ describe("updateTransaction", () => {
     expect(mocks.updateMany).toHaveBeenCalledWith({
       where: {
         id: "transaction-1",
-        userId: "demo-user",
+        userId: "session-user",
       },
       data: expect.objectContaining({
         amount: 80000,
@@ -195,7 +189,7 @@ describe("updateTransaction", () => {
 });
 
 describe("deleteTransaction", () => {
-  it("deletes only a transaction belonging to the demo user", async () => {
+  it("deletes only a transaction belonging to the session user", async () => {
     const formData = makeExistingTransactionFormData();
     formData.set("userId", "another-user");
 
@@ -206,7 +200,7 @@ describe("deleteTransaction", () => {
     expect(mocks.deleteMany).toHaveBeenCalledWith({
       where: {
         id: "transaction-1",
-        userId: "demo-user",
+        userId: "session-user",
       },
     });
 
@@ -273,6 +267,73 @@ describe("update and delete safeguards", () => {
 
       expect(result.ok).toBe(false);
       expect(result.message).toBeDefined();
+      expect(mocks.revalidatePath).not.toHaveBeenCalled();
+    },
+  );
+});
+
+describe("authorization safeguards", () => {
+  const actions = [
+    { name: "create", action: createTransaction },
+    { name: "update", action: updateTransaction },
+    { name: "delete", action: deleteTransaction },
+  ];
+
+  it.each(actions)(
+    "$name rejects unauthenticated requests",
+    async ({ action }) => {
+      const error = new Error("NEXT_REDIRECT");
+
+      mocks.requireUser.mockRejectedValueOnce(error);
+
+      await expect(
+        action({}, makeExistingTransactionFormData())
+      ).rejects.toBe(error);
+
+      expect(mocks.requireUser).toHaveBeenCalledTimes(1);
+      expect(mocks.create).not.toHaveBeenCalled();
+      expect(mocks.updateMany).not.toHaveBeenCalled();
+      expect(mocks.deleteMany).not.toHaveBeenCalled();
+      expect(mocks.revalidatePath).not.toHaveBeenCalled();
+    },
+  );
+
+  const ownershipCases = [
+    {
+      name: "update",
+      action: updateTransaction,
+      operation: mocks.updateMany,
+    },
+    {
+      name: "delete",
+      action: deleteTransaction,
+      operation: mocks.deleteMany,
+    },
+  ];
+
+  it.each(ownershipCases)(
+    "$name rejects another user's transaction",
+    async ({ action, operation }) => {
+      const formData = makeExistingTransactionFormData();
+
+      formData.set("id", "foreign-transaction");
+      formData.set("userId", "another-user");
+
+      operation.mockResolvedValue({ count: 0 });
+
+      const result = await action({}, formData);
+
+      expect(result.ok).toBe(false);
+
+      expect(operation).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: {
+            id: "foreign-transaction",
+            userId: "session-user",
+          },
+        }),
+      );
+
       expect(mocks.revalidatePath).not.toHaveBeenCalled();
     },
   );

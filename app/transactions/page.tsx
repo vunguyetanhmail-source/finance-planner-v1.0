@@ -4,39 +4,24 @@ import { transactionFilterSchema } from "@/lib/validation";
 import { TransactionForm } from "./transaction-form";
 import { TransactionList } from "./transaction-list";
 import { TransactionFilters } from "./transaction-filters";
+import { requireUser } from "@/lib/dal";
 
 export const dynamic = "force-dynamic";
 
 export default async function TransactionsPage({
   searchParams,
 }: PageProps<"/transactions">) {
+  const user = await requireUser();
+
   const filter = transactionFilterSchema
-  .catch({ range: "this-month" }) // xử lý trường hợp người dùng nhập URL có tham số không hợp lệ
-  .parse(await searchParams);
+    .catch({ range: "this-month" })
+    .parse(await searchParams);
+
   const { prisma } = await import("@/lib/prisma");
 
-  const demo = await prisma.user.findUnique({
+  const transactions = await prisma.transaction.findMany({
     where: {
-      email: "demo@phy10615.vn",
-    },
-    select: {
-      id: true,
-    },
-  });
-
-  if (!demo) {
-    return (
-      <main className="p-6">
-        <h1 className="text-2xl font-bold">Giao dịch</h1>
-        <p>Chưa có người dùng demo.</p>
-      </main>
-    );
-  }
-
-  const transactions =
-  await prisma.transaction.findMany({
-    where: {
-      userId: demo.id, // đk giới hạn dữ liệu theo người dùng khi bổ sung bộ lọc
+      userId: user.id,
       date: getDateRange(filter.range),
       type: filter.type,
       category: filter.category,
@@ -61,6 +46,14 @@ export default async function TransactionsPage({
         <p className="text-sm opacity-70">
           Theo dõi thu nhập và chi tiêu
         </p>
+
+        <p className="text-sm">
+          Xin chào, {user.name}
+        </p>
+
+        <Link href="/login" className="text-sm underline">
+          Quản lý tài khoản
+        </Link>
       </header>
 
       <TransactionForm />

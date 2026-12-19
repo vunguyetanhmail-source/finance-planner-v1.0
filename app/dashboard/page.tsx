@@ -1,9 +1,8 @@
 import { calculateBalance, formatVND, spendingByCategory } from "@/lib/finance";
-
+import { requireUser } from "@/lib/dal";
+import Link from "next/link";
 
 export const dynamic = "force-dynamic"; // Yêu cầu Next.js render route tại thời điểm có request, thay vì tạo sẵn một phiên bản dashboard tĩnh trong quá trình build.
-
-const DEMO_EMAIL = "demo@phy10615.vn";
 
 const CATEGORY_LABELS = {
   FOOD: "Ăn uống",
@@ -17,29 +16,8 @@ const CATEGORY_LABELS = {
 };
 
 export default async function DashboardPage() {
-  const { prisma } = await import("@/lib/prisma"); // sử dụng dynamic import bên trong hàm DashboardPage
-  // vì lib/prisma.ts hiện tại có kiểm tra DATABASE_URL ngay khi module được khởi tạo
-
-  const user = await prisma.user.findUnique({
-    where: { email: DEMO_EMAIL },
-    select: {
-      id: true,
-      name: true,
-    },
-  });
-
-  if (!user) {
-    return (
-      <main className="mx-auto max-w-5xl p-6">
-        <h1 className="text-2xl font-bold">
-          Tổng quan tài chính
-        </h1>
-        <p className="mt-4">
-          Chưa có người dùng demo. Hãy chạy seed dữ liệu.
-        </p>
-      </main>
-    );
-  }
+  const user = await requireUser();
+  const { prisma } = await import("@/lib/prisma");
 
   const [income, expense, expenseTransactions] =
   await Promise.all([
@@ -85,6 +63,15 @@ const expensesByCategory =
   return (
     <main className="mx-auto max-w-5xl space-y-8 p-6 sm:p-8">
       <header>
+        <nav className="mt-4 flex gap-4">
+          <Link href="/transactions" className="underline">
+            Giao dịch
+          </Link>
+
+          <Link href="/login" className="underline">
+            Tài khoản
+          </Link>
+        </nav>
         <p className="text-sm opacity-70">
           Finance Planner
         </p>
@@ -154,7 +141,7 @@ const expensesByCategory =
       </section>
 
       <footer className="text-sm opacity-70">
-        FP1 · Dữ liệu mẫu · Chế độ chỉ đọc
+        Finance Planner · Tổng quan tài chính cá nhân
       </footer>
     </main>
   );
