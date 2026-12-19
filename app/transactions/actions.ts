@@ -2,6 +2,7 @@
 
 import * as z from "zod";
 import { revalidatePath } from "next/cache";
+import { requireUser } from "../../lib/dal";
 
 import {
   readValues,
@@ -14,6 +15,7 @@ export async function createTransaction(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
+  const user = await requireUser();
   const values = readValues(formData);
 
   const parsed = transactionSchema.safeParse(values); // Nếu dữ liệu không hợp lệ, hàm kết thúc ngay và trả lỗi về form. Không có thao tác ghi database.
@@ -29,22 +31,13 @@ export async function createTransaction(
   try {
     const { prisma } = await import("../../lib/prisma");
 
-    const demo = await prisma.user.findUniqueOrThrow({
-      where: {
-        email: "demo@phy10615.vn",
-      },
-      select: {
-        id: true,
-      },
-    });
-
     await prisma.transaction.create({ // tạo bản ghi mới trong bảng transaction
       data: {
         ...parsed.data,
         date: new Date(
           `${parsed.data.date}T12:00:00+07:00`
         ),
-        userId: demo.id,
+        userId: user.id,
       },
     });
   } catch (error) {
@@ -70,6 +63,7 @@ export async function updateTransaction(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
+  const user = await requireUser();
   const values = readValues(formData);
 
   const id = transactionIdSchema.safeParse(
@@ -97,19 +91,10 @@ export async function updateTransaction(
   try {
     const { prisma } = await import("../../lib/prisma");
 
-    const demo = await prisma.user.findUniqueOrThrow({
-      where: {
-        email: "demo@phy10615.vn",
-      },
-      select: {
-        id: true,
-      },
-    });
-
     const result = await prisma.transaction.updateMany({
       where: {
         id: id.data,
-        userId: demo.id,
+        userId: user.id,
       },
       data: {
         ...parsed.data,
@@ -150,6 +135,7 @@ export async function deleteTransaction(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
+  const user = await requireUser();
   const id = transactionIdSchema.safeParse(
     formData.get("id")
   );
@@ -164,19 +150,10 @@ export async function deleteTransaction(
   try {
     const { prisma } = await import("../../lib/prisma");
 
-    const demo = await prisma.user.findUniqueOrThrow({
-      where: {
-        email: "demo@phy10615.vn",
-      },
-      select: {
-        id: true,
-      },
-    });
-
     const result = await prisma.transaction.deleteMany({
       where: {
         id: id.data,
-        userId: demo.id,
+        userId: user.id,
       },
     });
 
