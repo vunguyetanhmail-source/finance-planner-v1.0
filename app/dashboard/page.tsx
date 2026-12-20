@@ -1,4 +1,4 @@
-import { calculateBalance, formatVND, spendingByCategory } from "@/lib/finance";
+import { calculateBalance, formatVND, spendingByCategory, getDateRange } from "@/lib/finance";
 import { requireUser } from "@/lib/dal";
 import Link from "next/link";
 import { WishlistItem } from "../wishlist/wishlist-item";
@@ -42,6 +42,7 @@ export default async function DashboardPage() {
       where: {
         userId: user.id,
         type: "EXPENSE",
+        date: getDateRange("this-month"),
       },
       select: {
         type: true,
@@ -135,12 +136,12 @@ const expensesByCategory =
 
       <section className="rounded-xl border border-zinc-400/30 p-5">
         <h2 className="text-xl font-semibold">
-          Chi tiêu theo danh mục
+          Chi tiêu theo danh mục - Tháng này
         </h2>
 
         {expensesByCategory.length === 0 ? (
           <p className="mt-4 text-sm opacity-70">
-            Chưa có giao dịch chi tiêu.
+            Chưa có giao dịch chi tiêu trong tháng này.
           </p>
         ) : (
           <ul className="mt-4 divide-y divide-zinc-400/20">
