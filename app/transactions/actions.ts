@@ -52,6 +52,7 @@ export async function createTransaction(
 
   revalidatePath("/transactions");
   revalidatePath("/dashboard"); // revalidatePath làm mới dữ liệu hiển thị sau thao tác ghi
+  revalidatePath("/wishlist");
 
   return {
     ok: true,
@@ -123,6 +124,7 @@ export async function updateTransaction(
 
   revalidatePath("/transactions");
   revalidatePath("/dashboard");
+  revalidatePath("/wishlist");
 
   return {
     ok: true,
@@ -174,6 +176,7 @@ export async function deleteTransaction(
 
   revalidatePath("/transactions");
   revalidatePath("/dashboard");
+  revalidatePath("/wishlist");
 
   return {
     ok: true,

@@ -76,6 +76,7 @@ describe("createTransaction", () => {
     expect(mocks.requireUser).toHaveBeenCalledTimes(1);
     expect(mocks.create).not.toHaveBeenCalled();
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
+    expect(mocks.revalidatePath).toHaveBeenCalledWith("/wishlist");
   });
 
   it("creates a transaction for the session user", async () => {
@@ -159,6 +160,7 @@ describe("updateTransaction", () => {
     expect(result.ok).toBe(false);
     expect(result.errors?.amount).toBeDefined();
     expect(mocks.updateMany).not.toHaveBeenCalled();
+    expect(mocks.revalidatePath).toHaveBeenCalledWith("/wishlist");
   });
 
   it("updates only a transaction belonging to the session user", async () => {
@@ -209,6 +211,9 @@ describe("deleteTransaction", () => {
 
     expect(mocks.revalidatePath)
       .toHaveBeenCalledWith("/dashboard");
+
+    expect(mocks.revalidatePath)
+      .toHaveBeenCalledWith("/wishlist");
   });
 });
 
