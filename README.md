@@ -216,7 +216,7 @@ Kết quả kiểm thử Wishlist trên local (20/12/2026):
 - [x] Thanh tiến độ tiết kiệm.
 - [x] Tích hợp Wishlist vào Dashboard.
 - [x] Kiểm thử Wishlist trên development.
-- [ ] Kiểm thử Wishlist trên production.
+- [x] Kiểm thử Wishlist trên production.
 - [ ] Biểu đồ chi tiêu theo danh mục.
 - [ ] Bảng số liệu thay thế cho biểu đồ.
 - [ ] Thông báo mốc tiết kiệm 50%, 75%, 100%.
