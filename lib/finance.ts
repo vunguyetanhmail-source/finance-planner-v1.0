@@ -95,3 +95,24 @@ export function wishlistProgress(
 
   return Math.min(100, Math.max(0, percent));
 }
+
+type CategorySpending = {
+  category: Category;
+  amount: number;
+};
+
+export function createExpenseBreakdown(
+  expenses: readonly CategorySpending[],
+) {
+  const total = expenses.reduce(
+    (sum, item) => sum + item.amount,
+    0,
+  );
+
+  const rows = expenses.map((item) => ({
+    ...item,
+    share: total > 0 ? item.amount / total : 0,
+  }));
+
+  return { total, rows };
+}

@@ -2,19 +2,9 @@ import { calculateBalance, formatVND, spendingByCategory, getDateRange } from "@
 import { requireUser } from "@/lib/dal";
 import Link from "next/link";
 import { WishlistItem } from "../wishlist/wishlist-item";
+import { ExpenseChart } from "./expense-chart";
 
 export const dynamic = "force-dynamic"; // Yêu cầu Next.js render route tại thời điểm có request, thay vì tạo sẵn một phiên bản dashboard tĩnh trong quá trình build.
-
-const CATEGORY_LABELS = {
-  FOOD: "Ăn uống",
-  TRANSPORT: "Di chuyển",
-  ENTERTAINMENT: "Giải trí",
-  SHOPPING: "Mua sắm",
-  BILLS: "Hóa đơn",
-  SALARY: "Lương",
-  INVESTMENT: "Đầu tư",
-  OTHER: "Khác",
-};
 
 export default async function DashboardPage() {
   const user = await requireUser();
@@ -134,33 +124,7 @@ const expensesByCategory =
         </div>
       </dl>
 
-      <section className="rounded-xl border border-zinc-400/30 p-5">
-        <h2 className="text-xl font-semibold">
-          Chi tiêu theo danh mục - Tháng này
-        </h2>
-
-        {expensesByCategory.length === 0 ? (
-          <p className="mt-4 text-sm opacity-70">
-            Chưa có giao dịch chi tiêu trong tháng này.
-          </p>
-        ) : (
-          <ul className="mt-4 divide-y divide-zinc-400/20">
-            {expensesByCategory.map((item) => (
-              <li
-                key={item.category}
-                className="flex flex-wrap items-center justify-between gap-2 py-3"
-              >
-                <span>
-                  {CATEGORY_LABELS[item.category]}
-                </span>
-                <span className="font-medium tabular-nums">
-                  {formatVND(item.amount)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )} {/*lý empty state — trường hợp ứng dụng chưa có dữ liệu*/} 
-      </section>
+      <ExpenseChart expenses={expensesByCategory} />
 
       <section className="rounded-xl border border-zinc-400/30 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
