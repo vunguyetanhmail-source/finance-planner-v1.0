@@ -1,6 +1,7 @@
 import { calculateBalance, formatVND, spendingByCategory } from "@/lib/finance";
 import { requireUser } from "@/lib/dal";
 import Link from "next/link";
+import { WishlistItem } from "../wishlist/wishlist-item";
 
 export const dynamic = "force-dynamic"; // Yêu cầu Next.js render route tại thời điểm có request, thay vì tạo sẵn một phiên bản dashboard tĩnh trong quá trình build.
 
@@ -19,7 +20,7 @@ export default async function DashboardPage() {
   const user = await requireUser();
   const { prisma } = await import("@/lib/prisma");
 
-  const [income, expense, expenseTransactions] =
+  const [income, expense, expenseTransactions, wishlistItems] =
   await Promise.all([
     prisma.transaction.aggregate({
       where: {
@@ -48,6 +49,22 @@ export default async function DashboardPage() {
         amount: true,
       },
     }),
+
+    prisma.wishlistItem.findMany({
+      where: {
+        userId: user.id,
+      },
+      orderBy: [
+        { priority: "desc" },
+        { createdAt: "desc" },
+      ],
+      select: {
+        id: true,
+        name: true,
+        cost: true,
+        priority: true,
+      },
+    }),
   ]);
 
 const expensesByCategory =
@@ -70,6 +87,10 @@ const expensesByCategory =
 
           <Link href="/login" className="underline">
             Tài khoản
+          </Link>
+
+          <Link href="/wishlist" className="underline">
+            Wishlist
           </Link>
         </nav>
         <p className="text-sm opacity-70">
@@ -138,6 +159,35 @@ const expensesByCategory =
             ))}
           </ul>
         )} {/*lý empty state — trường hợp ứng dụng chưa có dữ liệu*/} 
+      </section>
+
+      <section className="rounded-xl border border-zinc-400/30 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-xl font-semibold">
+            Mục tiêu tiết kiệm
+          </h2>
+
+          <Link href="/wishlist" className="text-sm underline">
+            Quản lý Wishlist
+          </Link>
+        </div>
+
+        {wishlistItems.length === 0 ? (
+          <p className="mt-4 text-sm opacity-70">
+            Chưa có mục tiêu tiết kiệm.
+          </p>
+        ) : (
+          <ul className="mt-4 divide-y divide-zinc-400/20">
+            {wishlistItems.map((item) => (
+              <li key={item.id} className="py-4">
+                <WishlistItem
+                  item={item}
+                  balance={balance}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <footer className="text-sm opacity-70">

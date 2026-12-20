@@ -159,6 +159,7 @@ describe("updateTransaction", () => {
     expect(result.ok).toBe(false);
     expect(result.errors?.amount).toBeDefined();
     expect(mocks.updateMany).not.toHaveBeenCalled();
+    expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
 
   it("updates only a transaction belonging to the session user", async () => {
@@ -209,6 +210,9 @@ describe("deleteTransaction", () => {
 
     expect(mocks.revalidatePath)
       .toHaveBeenCalledWith("/dashboard");
+
+    expect(mocks.revalidatePath)
+      .toHaveBeenCalledWith("/wishlist");
   });
 });
 

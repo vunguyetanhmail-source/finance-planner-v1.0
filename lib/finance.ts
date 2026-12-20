@@ -84,3 +84,14 @@ export function spendingByCategory(
     }),
   ).sort((a, b) => b.amount - a.amount);
 }
+
+export function wishlistProgress(
+  balance: number,
+  cost: number,
+): number {
+  if (cost <= 0) return 0;
+
+  const percent = Math.floor((balance / cost) * 100);
+
+  return Math.min(100, Math.max(0, percent));
+}

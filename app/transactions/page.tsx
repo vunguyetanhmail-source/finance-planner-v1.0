@@ -54,6 +54,10 @@ export default async function TransactionsPage({
         <Link href="/login" className="text-sm underline">
           Quản lý tài khoản
         </Link>
+
+        <Link href="/wishlist" className="text-sm underline">
+          Wishlist
+        </Link>
       </header>
 
       <TransactionForm />

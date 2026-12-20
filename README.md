@@ -9,12 +9,15 @@ hỗ trợ theo dõi thu chi, phân tích chi tiêu và lập mục tiêu tiết
 
 ## Tiến độ
 
-Milestone hiện tại: FP3 – Authentication & Authorization.
+## Tiến độ
+
+Giai đoạn hiện tại: Phát triển v1.0.
 
 - FP1: Database & Dashboard.
 - FP2: Transaction Management.
 - FP3: Authentication & Authorization.
-- Final: Wishlist, biểu đồ và tính năng mở rộng.
+- v1.0: Wishlist, biểu đồ, thông báo mốc tiết kiệm,
+  tính năng mở rộng và hoàn thiện sản phẩm.
 
 ## Công nghệ
 
@@ -94,6 +97,7 @@ npm run dev
 - Đăng nhập: http://localhost:3000/login
 - Dashboard: http://localhost:3000/dashboard
 - Giao dịch: http://localhost:3000/transactions
+- Wishlist: http://localhost:3000/wishlist
 
 ## Tài khoản demo
 
@@ -158,7 +162,13 @@ npm run build
 npm audit
 ```
 
-Kết quả kiểm thử local FP3: 67/67 test passed.
+Kết quả kiểm thử Wishlist trên local (20/12/2026):
+
+- 104/104 unit tests passed.
+- 6/6 dashboard integration test cases passed.
+- 5/5 authorization test cases passed.
+- Lint, typecheck và production build đạt.
+- npm audit: 0 vulnerabilities.
 
 ## Checklist tính năng
 
@@ -199,16 +209,25 @@ Kết quả kiểm thử local FP3: 67/67 test passed.
 - [x] Triển khai FP3 trên Vercel production.
 - [x] Kiểm thử thủ công FP3 trên production.
 
-### Final
+### v1.0 – Final Release
 
-- [ ] CRUD wishlist.
-- [ ] Biểu đồ chi tiêu.
-- [ ] Tiến độ tiết kiệm.
-- [ ] Thông báo mốc tiết kiệm.
-- [ ] Tính năng mở rộng.
-- [ ] Light/Dark mode.
+- [x] CRUD Wishlist.
+- [x] Validation và phân quyền Wishlist.
+- [x] Thanh tiến độ tiết kiệm.
+- [x] Tích hợp Wishlist vào Dashboard.
+- [x] Kiểm thử Wishlist trên development.
+- [ ] Kiểm thử Wishlist trên production.
+- [ ] Biểu đồ chi tiêu theo danh mục.
+- [ ] Bảng số liệu thay thế cho biểu đồ.
+- [ ] Thông báo mốc tiết kiệm 50%, 75%, 100%.
+- [ ] Tính năng mở rộng (ít nhất 1).
+- [ ] Hoàn thiện shadcn/ui và Light/Dark mode.
+- [ ] Accessibility.
 - [ ] Component test.
-- [ ] Triển khai và nghiệm thu phiên bản hoàn chỉnh v1.0.
+- [ ] Hoàn thiện README.md và AI_LOG.md.
+- [ ] GitHub Actions CI thành công trên phiên bản cuối.
+- [ ] Triển khai và nghiệm thu v1.0 trên Vercel.
+- [ ] Tạo Git tag v1.0.
 
 ## Quyết định kỹ thuật
 
@@ -226,10 +245,13 @@ Kết quả kiểm thử local FP3: 67/67 test passed.
 - Xử lý khoảng thời gian theo múi giờ UTC+7.
 - Sử dụng Sonner cho thông báo.
 - API dữ liệu cá nhân sử dụng Cache-Control: private, no-store.
+- Tiến độ tiết kiệm là dữ liệu dẫn xuất từ số dư hiện tại và giá món đồ, không lưu trực tiếp trong database.
+- Tái sử dụng WishlistItem trên trang Wishlist và Dashboard.
+- Sử dụng controlled form để giữ dữ liệu khi validation thất bại và đóng form khi cập nhật thành công.
+- Làm mới các route phụ thuộc bằng revalidatePath sau thao tác ghi.
 
 ## Giới hạn hiện tại
 
-- Wishlist chưa được triển khai đầy đủ.
 - Chưa có biểu đồ tương tác và thông báo mốc tiết kiệm.
 - FP3 đã được nghiệm thu trên production.
 - Phiên bản hoàn chỉnh v1.0 đang trong quá trình phát triển.
