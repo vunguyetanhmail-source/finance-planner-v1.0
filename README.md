@@ -9,13 +9,15 @@ hỗ trợ theo dõi thu chi, phân tích chi tiêu và lập mục tiêu tiết
 
 ## Tiến độ
 
-Milestone hiện tại: FP3 – Authentication & Authorization.
+## Tiến độ
+
+Giai đoạn hiện tại: Phát triển v1.0.
 
 - FP1: Database & Dashboard.
 - FP2: Transaction Management.
 - FP3: Authentication & Authorization.
-- FP4: Wishlist & Savings Goals.
-- Final: Biểu đồ, thông báo mốc tiết kiệm, tính năng mở rộng và hoàn thiện sản phẩm.
+- v1.0: Wishlist, biểu đồ, thông báo mốc tiết kiệm,
+  tính năng mở rộng và hoàn thiện sản phẩm.
 
 ## Công nghệ
 
@@ -160,7 +162,7 @@ npm run build
 npm audit
 ```
 
-Kết quả kiểm thử local FP4 (20/12/2026):
+Kết quả kiểm thử Wishlist trên local (20/12/2026):
 
 - 104/104 unit tests passed.
 - 6/6 dashboard integration test cases passed.
@@ -207,27 +209,25 @@ Kết quả kiểm thử local FP4 (20/12/2026):
 - [x] Triển khai FP3 trên Vercel production.
 - [x] Kiểm thử thủ công FP3 trên production.
 
-### FP4 – Wishlist & Savings Goals
+### v1.0 – Final Release
 
-- [x] CRUD wishlist.
-- [x] Validate dữ liệu bằng Zod phía server.
-- [x] Phân quyền theo userId từ session.
-- [x] Mức độ ưu tiên Thấp/Trung bình/Cao.
-- [x] Thanh tiến độ tiết kiệm từ 0–100%.
+- [x] CRUD Wishlist.
+- [x] Validation và phân quyền Wishlist.
+- [x] Thanh tiến độ tiết kiệm.
 - [x] Tích hợp Wishlist vào Dashboard.
-- [x] Đồng bộ tiến độ khi giao dịch thay đổi.
-- [x] Kiểm thử phân quyền bằng hai tài khoản.
-- [x] Unit test.
-- [ ] Kiểm thử FP4 trên production.
-
-### Final
-
-- [ ] Biểu đồ chi tiêu.
-- [ ] Thông báo mốc tiết kiệm.
-- [ ] Tính năng mở rộng.
-- [ ] Light/Dark mode.
+- [x] Kiểm thử Wishlist trên development.
+- [ ] Kiểm thử Wishlist trên production.
+- [ ] Biểu đồ chi tiêu theo danh mục.
+- [ ] Bảng số liệu thay thế cho biểu đồ.
+- [ ] Thông báo mốc tiết kiệm 50%, 75%, 100%.
+- [ ] Tính năng mở rộng (ít nhất 1).
+- [ ] Hoàn thiện shadcn/ui và Light/Dark mode.
+- [ ] Accessibility.
 - [ ] Component test.
-- [ ] Triển khai và nghiệm thu phiên bản hoàn chỉnh v1.0.
+- [ ] Hoàn thiện README.md và AI_LOG.md.
+- [ ] GitHub Actions CI thành công trên phiên bản cuối.
+- [ ] Triển khai và nghiệm thu v1.0 trên Vercel.
+- [ ] Tạo Git tag v1.0.
 
 ## Quyết định kỹ thuật
 
