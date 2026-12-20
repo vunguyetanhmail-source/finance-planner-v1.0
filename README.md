@@ -9,15 +9,12 @@ hỗ trợ theo dõi thu chi, phân tích chi tiêu và lập mục tiêu tiết
 
 ## Tiến độ
 
-## Tiến độ
-
-Giai đoạn hiện tại: Phát triển v1.0.
+Giai đoạn hiện tại: Chưa có thông báo mốc tiết kiệm.
 
 - FP1: Database & Dashboard.
 - FP2: Transaction Management.
 - FP3: Authentication & Authorization.
-- v1.0: Wishlist, biểu đồ, thông báo mốc tiết kiệm,
-  tính năng mở rộng và hoàn thiện sản phẩm.
+- v1.0: Wishlist, biểu đồ, thông báo mốc tiết kiệm, tính năng mở rộng và hoàn thiện sản phẩm.
 
 ## Công nghệ
 
@@ -170,6 +167,13 @@ Kết quả kiểm thử Wishlist trên local (20/12/2026):
 - Lint, typecheck và production build đạt.
 - npm audit: 0 vulnerabilities.
 
+Kết quả kiểm thử biểu đồ chi tiêu trên local (20/12/2026):
+
+- 108/108 unit tests passed.
+- 8/8 test case kiểm thử thủ công đạt (C01–C08).
+- Lint, typecheck và production build đạt.
+- npm audit: 0 vulnerabilities.
+
 ## Checklist tính năng
 
 ### FP1 – Database
@@ -217,8 +221,8 @@ Kết quả kiểm thử Wishlist trên local (20/12/2026):
 - [x] Tích hợp Wishlist vào Dashboard.
 - [x] Kiểm thử Wishlist trên development.
 - [x] Kiểm thử Wishlist trên production.
-- [ ] Biểu đồ chi tiêu theo danh mục.
-- [ ] Bảng số liệu thay thế cho biểu đồ.
+- [x] Biểu đồ chi tiêu theo danh mục.
+- [x] Bảng số liệu thay thế cho biểu đồ.
 - [ ] Thông báo mốc tiết kiệm 50%, 75%, 100%.
 - [ ] Tính năng mở rộng (ít nhất 1).
 - [ ] Hoàn thiện shadcn/ui và Light/Dark mode.
@@ -249,6 +253,9 @@ Kết quả kiểm thử Wishlist trên local (20/12/2026):
 - Tái sử dụng WishlistItem trên trang Wishlist và Dashboard.
 - Sử dụng controlled form để giữ dữ liệu khi validation thất bại và đóng form khi cập nhật thành công.
 - Làm mới các route phụ thuộc bằng revalidatePath sau thao tác ghi.
+- Sử dụng shadcn/ui (Radix – Nova) và Recharts.
+- Tính tỷ lệ chi tiêu từ dữ liệu giao dịch trong tháng hiện tại.
+- Sử dụng chung dữ liệu cho biểu đồ và bảng HTML hỗ trợ accessibility.
 
 ## Giới hạn hiện tại
 
