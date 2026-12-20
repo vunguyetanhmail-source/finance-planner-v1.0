@@ -5,6 +5,8 @@
 Finance Planner là ứng dụng web quản lý tài chính cá nhân,
 hỗ trợ theo dõi thu chi, phân tích chi tiêu và lập mục tiêu tiết kiệm.
 
+**Production:** https://finance-planner-v1-0.vercel.app
+
 ## Tiến độ
 
 Milestone hiện tại: FP3 – Authentication & Authorization.
@@ -95,10 +97,35 @@ npm run dev
 
 ## Tài khoản demo
 
+### Development
+
 - Email: demo@phy10615.vn
 - Mật khẩu: cấu hình qua DEMO_PASSWORD khi thiết lập demo credential.
 
+### Production
+
+- Đăng nhập: https://finance-planner-v1-0.vercel.app/login
+- Email: demo@phy10615.vn
+- Mật khẩu: cung cấp riêng trong thông tin nộp bài.
+
 Dữ liệu demo là dữ liệu giả lập, không phải dữ liệu tài chính thật.
+
+## Triển khai Production
+
+- Hosting: Vercel.
+- Database: Neon PostgreSQL, project production độc lập với development.
+- Install Command: `npm ci`.
+- Build Command: `npx prisma generate && npm run build`.
+- Migration production: `npx prisma migrate deploy`.
+- GitHub OAuth sử dụng OAuth App riêng cho production.
+- Các biến môi trường nhạy cảm được cấu hình trên Vercel.
+
+Kết quả nghiệm thu FP3 ngày 20/12/2026:
+
+- 9/9 test case production đạt.
+- Đăng ký, đăng nhập, GitHub OAuth, duy trì session và đăng xuất đạt.
+- CRUD giao dịch và phân tách dữ liệu giữa hai tài khoản đạt.
+- API trả HTTP 401 khi chưa đăng nhập.
 
 ## API
 
@@ -169,6 +196,8 @@ Kết quả kiểm thử local FP3: 67/67 test passed.
 - [x] Chống IDOR khi sửa và xóa giao dịch.
 - [x] Protected API Route Handler.
 - [x] Kiểm thử bảo mật bằng hai tài khoản.
+- [x] Triển khai FP3 trên Vercel production.
+- [x] Kiểm thử thủ công FP3 trên production.
 
 ### Final
 
@@ -179,7 +208,7 @@ Kết quả kiểm thử local FP3: 67/67 test passed.
 - [ ] Tính năng mở rộng.
 - [ ] Light/Dark mode.
 - [ ] Component test.
-- [ ] Triển khai Vercel production.
+- [ ] Triển khai và nghiệm thu phiên bản hoàn chỉnh v1.0.
 
 ## Quyết định kỹ thuật
 
@@ -202,8 +231,9 @@ Kết quả kiểm thử local FP3: 67/67 test passed.
 
 - Wishlist chưa được triển khai đầy đủ.
 - Chưa có biểu đồ tương tác và thông báo mốc tiết kiệm.
-- Đăng nhập GitHub đã được kiểm thử ở môi trường local.
-- Chưa nghiệm thu phiên bản production trên Vercel.
+- FP3 đã được nghiệm thu trên production.
+- Phiên bản hoàn chỉnh v1.0 đang trong quá trình phát triển.
+- Tài khoản email hiện có cần thực hiện liên kết GitHub khi không thể liên kết tự động.
 
 ## Nhật ký sử dụng AI
 
