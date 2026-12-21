@@ -5,6 +5,7 @@ import { calculateBalance, formatVND } from "@/lib/finance";
 
 import { WishlistForm } from "./wishlist-form";
 import { WishlistList } from "./wishlist-list";
+import { SavingsMilestoneNotifier, } from "@/app/notifications/savings-milestone-notifier";
 
 export const dynamic = "force-dynamic";
 
@@ -58,6 +59,7 @@ export default async function WishlistPage() {
 
   return (
     <main className="mx-auto max-w-5xl space-y-6 p-6 sm:p-8">
+      <SavingsMilestoneNotifier key={user.id} />
       <header className="space-y-2">
         <nav className="flex gap-4 text-sm">
           <Link href="/dashboard" className="underline">

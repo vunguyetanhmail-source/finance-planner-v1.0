@@ -9,7 +9,7 @@ hỗ trợ theo dõi thu chi, phân tích chi tiêu và lập mục tiêu tiết
 
 ## Tiến độ
 
-Giai đoạn hiện tại: Chưa có thông báo mốc tiết kiệm.
+Giai đoạn hiện tại: Đã triển khai Wishlist, biểu đồ chi tiêu và thông báo mốc tiết kiệm trên development. Tiếp tục kiểm thử production và hoàn thiện các yêu cầu còn lại của v1.0.
 
 - FP1: Database & Dashboard.
 - FP2: Transaction Management.
@@ -174,6 +174,14 @@ Kết quả kiểm thử biểu đồ chi tiêu trên local (20/12/2026):
 - Lint, typecheck và production build đạt.
 - npm audit: 0 vulnerabilities.
 
+Kết quả kiểm thử thông báo mốc tiết kiệm trên local (21/12/2026):
+
+- 125/125 tests passed (13 test files).
+- Kiểm thử thủ công toast các mốc 50%, 75%, 100%,
+  chống lặp thông báo và phân tách dữ liệu người dùng đạt.
+- Kiểm thử thông báo nhiều mốc trong một toast đạt.
+- Production build thành công.
+
 ## Checklist tính năng
 
 ### FP1 – Database
@@ -223,7 +231,9 @@ Kết quả kiểm thử biểu đồ chi tiêu trên local (20/12/2026):
 - [x] Kiểm thử Wishlist trên production.
 - [x] Biểu đồ chi tiêu theo danh mục.
 - [x] Bảng số liệu thay thế cho biểu đồ.
-- [ ] Thông báo mốc tiết kiệm 50%, 75%, 100%.
+- [x] Thông báo mốc tiết kiệm 50%, 75%, 100%.
+- [x] Kiểm thử thông báo mốc tiết kiệm trên development.
+- [ ] Kiểm thử thông báo mốc tiết kiệm trên production.
 - [ ] Tính năng mở rộng (ít nhất 1).
 - [ ] Hoàn thiện shadcn/ui và Light/Dark mode.
 - [ ] Accessibility.
@@ -256,13 +266,23 @@ Kết quả kiểm thử biểu đồ chi tiêu trên local (20/12/2026):
 - Sử dụng shadcn/ui (Radix – Nova) và Recharts.
 - Tính tỷ lệ chi tiêu từ dữ liệu giao dịch trong tháng hiện tại.
 - Sử dụng chung dữ liệu cho biểu đồ và bảng HTML hỗ trợ accessibility.
+- Xác định mốc tiết kiệm bằng hàm thuần có unit test.
+- Lưu mốc thông báo cao nhất trong lastNotifiedMilestone để
+  duy trì trạng thái qua reload, đăng xuất và nhiều thiết bị.
+- Sử dụng updateMany với điều kiện theo userId và mốc cũ
+  để hạn chế thông báo lặp khi có nhiều yêu cầu đồng thời.
+- Sử dụng Controlled Components cho TransactionForm để
+  giữ dữ liệu khi validation thất bại.
+- Vô hiệu hóa autocomplete cho form giao dịch.
+- Sử dụng sslmode=verify-full cho kết nối Neon.
 
 ## Giới hạn hiện tại
 
-- Chưa có biểu đồ tương tác và thông báo mốc tiết kiệm.
 - FP3 đã được nghiệm thu trên production.
 - Phiên bản hoàn chỉnh v1.0 đang trong quá trình phát triển.
-- Tài khoản email hiện có cần thực hiện liên kết GitHub khi không thể liên kết tự động.
+- Tài khoản email hiện có cần thực hiện liên kết GitHub khi không thể liên kết tự động.- Thông báo mốc tiết kiệm chưa được nghiệm thu trên production.
+- Nếu kết nối bị gián đoạn sau khi database ghi nhận mốc nhưng trước khi client nhận kết quả, toast có thể không xuất hiện.
+- Trình duyệt có thể bỏ qua thuộc tính autocomplete="off".
 
 ## Nhật ký sử dụng AI
 

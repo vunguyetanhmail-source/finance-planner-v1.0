@@ -16,6 +16,8 @@ import {
   CATEGORY_LABELS,
 } from "./transaction-form";
 
+import { notifySavingsMilestones, } from "@/app/notifications/savings-milestone-notifier";
+
 type TransactionRow = {
   id: string;
   type: TransactionType;
@@ -41,6 +43,7 @@ export function TransactionList({
 
   if (state.ok) {
     toast.success(state.message);
+    void notifySavingsMilestones(); // xóa giao dịch
   } else {
     toast.error(state.message);
   }

@@ -15,6 +15,10 @@ import {
   type WishlistRow,
 } from "./wishlist-item";
 
+import {
+  notifySavingsMilestones,
+} from "@/app/notifications/savings-milestone-notifier";
+
 type Props = {
   item?: WishlistRow;
   onSaved?: () => void;
@@ -45,6 +49,7 @@ export function WishlistForm({ item, onSaved }: Props) {
 
         if (result.ok) {
           toast.success(result.message ?? "Thành công");
+          void notifySavingsMilestones(); // thêm và sửa wishlist
 
           if (editing) {
             onSaved?.();

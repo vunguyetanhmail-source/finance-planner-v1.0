@@ -116,3 +116,19 @@ export function createExpenseBreakdown(
 
   return { total, rows };
 }
+
+const SAVINGS_MILESTONES = [50, 75, 100] as const;
+
+export function getNewSavingsMilestones(
+  balance: number,
+  cost: number,
+  lastNotifiedMilestone: number,
+) {
+  const progress = wishlistProgress(balance, cost);
+
+  return SAVINGS_MILESTONES.filter(
+    (milestone) =>
+      progress >= milestone &&
+      milestone > lastNotifiedMilestone,
+  );
+}

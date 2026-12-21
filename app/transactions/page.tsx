@@ -5,6 +5,7 @@ import { TransactionForm } from "./transaction-form";
 import { TransactionList } from "./transaction-list";
 import { TransactionFilters } from "./transaction-filters";
 import { requireUser } from "@/lib/dal";
+import { SavingsMilestoneNotifier, } from "@/app/notifications/savings-milestone-notifier";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +35,7 @@ export default async function TransactionsPage({
 
   return (
     <main className="mx-auto max-w-5xl space-y-6 p-6 sm:p-8">
+      <SavingsMilestoneNotifier key={user.id} />
       <header className="space-y-2">
         <Link href="/dashboard" className="text-sm underline">
           Về Dashboard
