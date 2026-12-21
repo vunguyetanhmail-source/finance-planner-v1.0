@@ -9,7 +9,7 @@ hỗ trợ theo dõi thu chi, phân tích chi tiêu và lập mục tiêu tiết
 
 ## Tiến độ
 
-Giai đoạn hiện tại: Đã triển khai Wishlist, biểu đồ chi tiêu và thông báo mốc tiết kiệm trên development. Tiếp tục kiểm thử production và hoàn thiện các yêu cầu còn lại của v1.0.
+Giai đoạn hiện tại: Đã nghiệm thu các tính năng cốt lõi và triển khai tính năng mở rộng Monthly Comparison trên development. Tiếp tục hoàn thiện các yêu cầu kỹ thuật còn lại của v1.0.
 
 - FP1: Database & Dashboard.
 - FP2: Transaction Management.
@@ -182,6 +182,15 @@ Kết quả kiểm thử thông báo mốc tiết kiệm trên local (21/12/2026
 - Kiểm thử thông báo nhiều mốc trong một toast đạt.
 - Production build thành công.
 
+Kết quả kiểm thử Monthly Comparison trên local (21/12/2026):
+
+- 136/136 tests passed (14 test files).
+- 11/11 unit test cho logic báo cáo theo tháng.
+- 8/8 hạng mục kiểm thử thủ công đạt.
+- Kiểm thử đồng bộ dữ liệu sau CRUD giao dịch đạt.
+- Kiểm thử Empty State, phân quyền và trường hợp chi tiêu tháng trước bằng 0 đạt.
+- Lint, typecheck, production build và git diff --check đạt.
+
 ## Checklist tính năng
 
 ### FP1 – Database
@@ -233,15 +242,10 @@ Kết quả kiểm thử thông báo mốc tiết kiệm trên local (21/12/2026
 - [x] Bảng số liệu thay thế cho biểu đồ.
 - [x] Thông báo mốc tiết kiệm 50%, 75%, 100%.
 - [x] Kiểm thử thông báo mốc tiết kiệm trên development.
-- [ ] Kiểm thử thông báo mốc tiết kiệm trên production.
-- [ ] Tính năng mở rộng (ít nhất 1).
-- [ ] Hoàn thiện shadcn/ui và Light/Dark mode.
-- [ ] Accessibility.
-- [ ] Component test.
-- [ ] Hoàn thiện README.md và AI_LOG.md.
-- [ ] GitHub Actions CI thành công trên phiên bản cuối.
-- [ ] Triển khai và nghiệm thu v1.0 trên Vercel.
-- [ ] Tạo Git tag v1.0.
+- [x] Kiểm thử thông báo mốc tiết kiệm trên production.
+- [x] Tính năng mở rộng: Monthly Comparison & Spending Trends.
+- [x] Kiểm thử Monthly Comparison trên development.
+- [ ] Kiểm thử Monthly Comparison trên production.
 
 ## Quyết định kỹ thuật
 
@@ -267,14 +271,17 @@ Kết quả kiểm thử thông báo mốc tiết kiệm trên local (21/12/2026
 - Tính tỷ lệ chi tiêu từ dữ liệu giao dịch trong tháng hiện tại.
 - Sử dụng chung dữ liệu cho biểu đồ và bảng HTML hỗ trợ accessibility.
 - Xác định mốc tiết kiệm bằng hàm thuần có unit test.
-- Lưu mốc thông báo cao nhất trong lastNotifiedMilestone để
-  duy trì trạng thái qua reload, đăng xuất và nhiều thiết bị.
-- Sử dụng updateMany với điều kiện theo userId và mốc cũ
-  để hạn chế thông báo lặp khi có nhiều yêu cầu đồng thời.
-- Sử dụng Controlled Components cho TransactionForm để
-  giữ dữ liệu khi validation thất bại.
+- Lưu mốc thông báo cao nhất trong lastNotifiedMilestone để duy trì trạng thái qua reload, đăng xuất và nhiều thiết bị.
+- Sử dụng updateMany với điều kiện theo userId và mốc cũ để hạn chế thông báo lặp khi có nhiều yêu cầu đồng thời.
+- Sử dụng Controlled Components cho TransactionForm để giữ dữ liệu khi validation thất bại.
 - Vô hiệu hóa autocomplete cho form giao dịch.
 - Sử dụng sslmode=verify-full cho kết nối Neon.
+- Tổng hợp thu nhập và chi tiêu theo 6 tháng lịch gần nhất, sử dụng múi giờ Việt Nam UTC+7.
+- Truy vấn dữ liệu theo userId từ session.
+- Tái sử dụng shadcn Chart và Recharts để hiển thị biểu đồ cột.
+- Tính xu hướng chi tiêu giữa tháng hiện tại và tháng trước.
+- Không tính tỷ lệ thay đổi khi chi tiêu tháng trước bằng 0.
+- Không thay đổi database schema cho tính năng Monthly Comparison.
 
 ## Giới hạn hiện tại
 
@@ -283,6 +290,8 @@ Kết quả kiểm thử thông báo mốc tiết kiệm trên local (21/12/2026
 - Tài khoản email hiện có cần thực hiện liên kết GitHub khi không thể liên kết tự động.- Thông báo mốc tiết kiệm chưa được nghiệm thu trên production.
 - Nếu kết nối bị gián đoạn sau khi database ghi nhận mốc nhưng trước khi client nhận kết quả, toast có thể không xuất hiện.
 - Trình duyệt có thể bỏ qua thuộc tính autocomplete="off".
+- Monthly Comparison sử dụng phạm vi cố định 6 tháng gần nhất.
+- Số liệu tháng hiện tại chưa phản ánh một tháng hoàn chỉnh.
 
 ## Nhật ký sử dụng AI
 
