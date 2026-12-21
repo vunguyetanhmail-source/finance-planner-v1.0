@@ -132,3 +132,96 @@ export function getNewSavingsMilestones(
       milestone > lastNotifiedMilestone,
   );
 }
+
+const MONTHLY_REPORT_MONTHS = 6;
+
+type MonthlyTransaction = {
+  type: TransactionType;
+  amount: number;
+  date: Date;
+};
+
+export type MonthlyReportRow = {
+  month: string;
+  label: string;
+  income: number;
+  expense: number;
+  balance: number;
+};
+
+// Khoảng nửa mở [gte, lt), tính theo tháng lịch Việt Nam.
+export function getMonthlyReportRange(now = new Date()) {
+  const local = new Date(now.getTime() + VN_OFFSET_MS);
+  const year = local.getUTCFullYear();
+  const month = local.getUTCMonth();
+
+  return {
+    gte: new Date(
+      Date.UTC(year, month - MONTHLY_REPORT_MONTHS + 1, 1) -
+        VN_OFFSET_MS,
+    ),
+    lt: new Date(Date.UTC(year, month + 1, 1) - VN_OFFSET_MS),
+  };
+}
+
+function getMonthKey(date: Date): string {
+  const local = new Date(date.getTime() + VN_OFFSET_MS);
+  const year = local.getUTCFullYear();
+  const month = String(local.getUTCMonth() + 1).padStart(2, "0");
+  return `${year}-${month}`;
+}
+
+// Tạo đủ sáu tháng theo thứ tự thời gian, kể cả tháng không giao dịch.
+export function createMonthlyReport(
+  transactions: readonly MonthlyTransaction[],
+  now = new Date(),
+): MonthlyReportRow[] {
+  const local = new Date(now.getTime() + VN_OFFSET_MS);
+  const rows = new Map<string, MonthlyReportRow>();
+
+  for (let offset = MONTHLY_REPORT_MONTHS - 1; offset >= 0; offset--) {
+    const monthStart = new Date(
+      Date.UTC(local.getUTCFullYear(), local.getUTCMonth() - offset, 1) -
+        VN_OFFSET_MS,
+    );
+    const month = getMonthKey(monthStart);
+    const [year, number] = month.split("-");
+
+    rows.set(month, {
+      month,
+      label: `${number}/${year}`,
+      income: 0,
+      expense: 0,
+      balance: 0,
+    });
+  }
+
+  for (const transaction of transactions) {
+    const row = rows.get(getMonthKey(transaction.date));
+    if (!row) continue;
+
+    if (transaction.type === "INCOME") {
+      row.income += transaction.amount;
+    } else if (transaction.type === "EXPENSE") {
+      row.expense += transaction.amount;
+    }
+  }
+
+  return Array.from(rows.values(), (row) => ({
+    ...row,
+    balance: calculateBalance(row.income, row.expense),
+  }));
+}
+
+// Tỉ lệ không xác định nếu kỳ trước không có chi tiêu.
+export function getSpendingTrend(
+  currentExpense: number,
+  previousExpense: number,
+) {
+  const difference = currentExpense - previousExpense;
+
+  return {
+    difference,
+    changeRatio: previousExpense > 0 ? difference / previousExpense : null,
+  };
+}
