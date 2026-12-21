@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useId, useEffect } from "react";
+import { useActionState, useId, useState } from "react";
 import { toast } from "sonner";
 
 import { Category } from "@/generated/prisma/enums";
@@ -46,31 +46,64 @@ function FieldError({
   );
 }
 
+const EMPTY_VALUES = {
+  type: "EXPENSE",
+  amount: "",
+  description: "",
+  category: "FOOD",
+  date: "",
+};
+
 export function TransactionForm({ transaction }: Props) {
   const editing = Boolean(transaction);
 
-  const [state, formAction, pending] = useActionState(
-    editing ? updateTransaction : createTransaction,
-    {},
-  );
+const [values, setValues] = useState({
+  type: transaction?.values.type ?? EMPTY_VALUES.type,
+  amount: transaction?.values.amount ?? EMPTY_VALUES.amount,
+  description: transaction?.values.description ?? EMPTY_VALUES.description,
+  category: transaction?.values.category ?? EMPTY_VALUES.category,
+  date: transaction?.values.date ?? EMPTY_VALUES.date,
+});
 
-  useEffect(() => {
-  if (state.message) {
-    if (state.ok) {
-      toast.success(state.message);
-      void notifySavingsMilestones(); // thêm và sửa giao dịch
-    } else {
-      toast.error(state.message);
+function setField(
+  field: keyof typeof EMPTY_VALUES,
+  value: string,
+) {
+  setValues((previous) => ({
+    ...previous,
+    [field]: value,
+  }));
+}
+
+const [state, formAction, pending] = useActionState(
+  async (previous: FormState, formData: FormData) => {
+    const action = editing
+      ? updateTransaction
+      : createTransaction;
+
+    const result = await action(previous, formData);
+
+    if (result.ok) {
+      toast.success(result.message ?? "Thao tác thành công");
+
+      if (!editing) {
+        setValues({ ...EMPTY_VALUES });
+      }
+
+      void notifySavingsMilestones();
+    } else if (result.message) {
+      toast.error(result.message);
+    } else if (result.errors) {
+      toast.error("Vui lòng kiểm tra dữ liệu đã nhập.");
     }
-  } else if (state.errors) {
-    toast.error("Vui lòng kiểm tra dữ liệu đã nhập.");
-  }
-}, [state]);
 
-  const prefix = useId();
+    return result;
+  },
+  {},
+);
 
-  const values = state.values ?? transaction?.values ?? {};
-  const errors = state.errors ?? {};
+const prefix = useId();
+const errors = state.errors ?? {};
 
   const inputClass =
     "w-full rounded-lg border border-zinc-400/40 bg-transparent p-2";
@@ -100,7 +133,9 @@ export function TransactionForm({ transaction }: Props) {
         <select
           id={`${prefix}-type`}
           name="type"
-          defaultValue={values.type ?? "EXPENSE"}
+          value={values.type}
+          onChange={(event) => setField("type", event.target.value)}
+          disabled={pending}
           className={inputClass}
           aria-invalid={Boolean(errors.type)}
           aria-describedby={
@@ -126,7 +161,9 @@ export function TransactionForm({ transaction }: Props) {
           id={`${prefix}-amount`}
           name="amount"
           inputMode="numeric"
-          defaultValue={values.amount ?? ""}
+          value={values.amount}
+          onChange={(event) => setField("amount", event.target.value)}
+          disabled={pending}
           placeholder="50000"
           className={inputClass}
           aria-invalid={Boolean(errors.amount)}
@@ -149,7 +186,9 @@ export function TransactionForm({ transaction }: Props) {
         <input
           id={`${prefix}-description`}
           name="description"
-          defaultValue={values.description ?? ""}
+          value={values.description}
+          onChange={(event) => setField("description", event.target.value)}
+          disabled={pending}
           className={inputClass}
           aria-invalid={Boolean(errors.description)}
           aria-describedby={
@@ -173,7 +212,9 @@ export function TransactionForm({ transaction }: Props) {
         <select
           id={`${prefix}-category`}
           name="category"
-          defaultValue={values.category ?? "FOOD"}
+          value={values.category}
+          onChange={(event) => setField("category", event.target.value)}
+          disabled={pending}
           className={inputClass}
           aria-invalid={Boolean(errors.category)}
           aria-describedby={
@@ -204,7 +245,9 @@ export function TransactionForm({ transaction }: Props) {
           id={`${prefix}-date`}
           name="date"
           type="date"
-          defaultValue={values.date ?? ""}
+          value={values.date}
+          onChange={(event) => setField("date", event.target.value)}
+          disabled={pending}
           className={inputClass}
           aria-invalid={Boolean(errors.date)}
           aria-describedby={
