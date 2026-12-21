@@ -30,6 +30,8 @@ Giai đoạn hiện tại: Đã nghiệm thu các tính năng cốt lõi và tri
 - Node.js 24
 - Vitest 5.1.2
 - GitHub Actions
+- React Testing Library
+- jsdom
 
 ## Chạy dự án trên máy local
 
@@ -191,6 +193,17 @@ Kết quả kiểm thử Monthly Comparison trên local (21/12/2026):
 - Kiểm thử Empty State, phân quyền và trường hợp chi tiêu tháng trước bằng 0 đạt.
 - Lint, typecheck, production build và git diff --check đạt.
 
+Kết quả kiểm thử Component Testing trên local (21/12/2026):
+
+- 141/141 tests passed (15 test files).
+- 5/5 component tests cho WishlistItem.
+- Kiểm tra hiển thị tên, giá và mức độ ưu tiên.
+- Kiểm tra tiến độ tiết kiệm và cập nhật khi props thay đổi.
+- Kiểm tra số dư âm và giới hạn tiến độ 0–100%.
+- Cố tình tạo lỗi thanh tiến độ: 3 tests failed, 2 tests passed.
+- Khôi phục code đúng: 5/5 component tests passed.
+- Component Testing đáp ứng yêu cầu mục A.5 của đề bài.
+
 ## Checklist tính năng
 
 ### FP1 – Database
@@ -245,7 +258,15 @@ Kết quả kiểm thử Monthly Comparison trên local (21/12/2026):
 - [x] Kiểm thử thông báo mốc tiết kiệm trên production.
 - [x] Tính năng mở rộng: Monthly Comparison & Spending Trends.
 - [x] Kiểm thử Monthly Comparison trên development.
-- [ ] Kiểm thử Monthly Comparison trên production.
+- [x] Kiểm thử Monthly Comparison trên production.
+- [x] Tích hợp shadcn/ui (Radix).
+- [x] Component Testing bằng React Testing Library.
+- [ ] Light/Dark Mode bằng next-themes.
+- [ ] Rà soát Accessibility.
+- [ ] Hoàn thiện README.md và AI_LOG.md.
+- [ ] Kiểm thử nghiệm thu v1.0 trên production.
+- [ ] GitHub Actions CI xanh cho bản phát hành cuối.
+- [ ] Git tag v1.0.
 
 ## Quyết định kỹ thuật
 
