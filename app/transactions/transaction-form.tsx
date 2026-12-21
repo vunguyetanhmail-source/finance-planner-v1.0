@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { Category } from "@/generated/prisma/enums";
 import type { FormState } from "@/lib/validation";
+import { notifySavingsMilestones, } from "@/app/notifications/savings-milestone-notifier";
 
 import {
   createTransaction,
@@ -57,6 +58,7 @@ export function TransactionForm({ transaction }: Props) {
   if (state.message) {
     if (state.ok) {
       toast.success(state.message);
+      void notifySavingsMilestones(); // thêm và sửa giao dịch
     } else {
       toast.error(state.message);
     }

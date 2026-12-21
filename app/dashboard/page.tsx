@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/dal";
 import Link from "next/link";
 import { WishlistItem } from "../wishlist/wishlist-item";
 import { ExpenseChart } from "./expense-chart";
+import { SavingsMilestoneNotifier, } from "@/app/notifications/savings-milestone-notifier";
 
 export const dynamic = "force-dynamic"; // Yêu cầu Next.js render route tại thời điểm có request, thay vì tạo sẵn một phiên bản dashboard tĩnh trong quá trình build.
 
@@ -70,6 +71,7 @@ const expensesByCategory =
 
   return (
     <main className="mx-auto max-w-5xl space-y-8 p-6 sm:p-8">
+      <SavingsMilestoneNotifier key={user.id} />
       <header>
         <nav className="mt-4 flex gap-4">
           <Link href="/transactions" className="underline">
