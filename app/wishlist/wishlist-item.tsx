@@ -49,7 +49,7 @@ export function WishlistItem({
         value={progress}
         max={100}
         aria-label={`Tiến độ tiết kiệm cho ${item.name}`}
-        className="h-3 w-full accent-blue-700"
+        className="h-3 w-full accent-blue-700 dark:accent-blue-400"
       />
     </div>
   );

@@ -17,8 +17,8 @@ import {
 } from "@/lib/finance";
 
 const chartConfig = {
-  income: { label: "Thu nhập", color: "#15803d" },
-  expense: { label: "Chi tiêu", color: "#dc2626" },
+  income: { label: "Thu nhập", theme: { light: "#15803d", dark: "#4ade80" } },
+  expense: { label: "Chi tiêu", theme: { light: "#dc2626", dark: "#f87171" } },
 } satisfies ChartConfig;
 
 const compactAmount = new Intl.NumberFormat("vi-VN", {
