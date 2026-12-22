@@ -9,7 +9,7 @@ hỗ trợ theo dõi thu chi, phân tích chi tiêu và lập mục tiêu tiết
 
 ## Tiến độ
 
-Giai đoạn hiện tại: Đã nghiệm thu các tính năng cốt lõi và triển khai tính năng mở rộng Monthly Comparison trên development. Tiếp tục hoàn thiện các yêu cầu kỹ thuật còn lại của v1.0.
+Giai đoạn hiện tại: Đã nghiệm thu các tính năng cốt lõi và Monthly Comparison trên production; hoàn thành Light/Dark Mode và xử lý cảnh báo dependency trên development. Tiếp tục rà soát Accessibility và nghiệm thu v1.0.
 
 - FP1: Database & Dashboard.
 - FP2: Transaction Management.
@@ -22,6 +22,7 @@ Giai đoạn hiện tại: Đã nghiệm thu các tính năng cốt lõi và tri
 - React 19
 - TypeScript
 - Tailwind CSS 4
+- next-themes
 - PostgreSQL – Neon
 - Prisma ORM 7.10.1
 - Better Auth 1.7.30
@@ -204,6 +205,16 @@ Kết quả kiểm thử Component Testing trên local (21/12/2026):
 - Khôi phục code đúng: 5/5 component tests passed.
 - Component Testing đáp ứng yêu cầu mục A.5 của đề bài.
 
+Kết quả kiểm thử Light/Dark Mode và dependency trên local (22/12/2026):
+
+- 145/145 tests passed (16 test files), gồm 4 component tests mới cho ThemeSelector.
+- Kiểm thử ba lựa chọn Sáng, Tối, Hệ thống; xác nhận bộ chọn hiển thị preference hiện tại và gọi setTheme đúng.
+- 8/8 hạng mục nghiệm thu thủ công được xác nhận trên localhost, gồm duy trì theme sau reload, điều hướng, các trang chính, form, toast, biểu đồ, tiến độ tiết kiệm và thao tác bàn phím.
+- Giữ nguyên Prisma 7.10.1; cập nhật dependency gián tiếp mysql2 lên 3.25.0 bằng npm overrides để xử lý cảnh báo GHSA-f763-mv98-7rv9.
+- npm audit và npm audit --omit=dev: 0 vulnerabilities tại thời điểm kiểm tra.
+- Prisma validate, Prisma generate, production build và git diff --check đều đạt.
+- Chờ CI và nghiệm thu Light/Dark Mode trên Vercel.
+
 ## Checklist tính năng
 
 ### FP1 – Database
@@ -261,7 +272,9 @@ Kết quả kiểm thử Component Testing trên local (21/12/2026):
 - [x] Kiểm thử Monthly Comparison trên production.
 - [x] Tích hợp shadcn/ui (Radix).
 - [x] Component Testing bằng React Testing Library.
-- [ ] Light/Dark Mode bằng next-themes.
+- [x] Light/Dark Mode bằng next-themes.
+- [x] Kiểm thử Light/Dark Mode trên development.
+- [ ] Kiểm thử Light/Dark Mode trên production.
 - [ ] Rà soát Accessibility.
 - [ ] Hoàn thiện README.md và AI_LOG.md.
 - [ ] Kiểm thử nghiệm thu v1.0 trên production.
@@ -295,7 +308,6 @@ Kết quả kiểm thử Component Testing trên local (21/12/2026):
 - Lưu mốc thông báo cao nhất trong lastNotifiedMilestone để duy trì trạng thái qua reload, đăng xuất và nhiều thiết bị.
 - Sử dụng updateMany với điều kiện theo userId và mốc cũ để hạn chế thông báo lặp khi có nhiều yêu cầu đồng thời.
 - Sử dụng Controlled Components cho TransactionForm để giữ dữ liệu khi validation thất bại.
-- Vô hiệu hóa autocomplete cho form giao dịch.
 - Sử dụng sslmode=verify-full cho kết nối Neon.
 - Tổng hợp thu nhập và chi tiêu theo 6 tháng lịch gần nhất, sử dụng múi giờ Việt Nam UTC+7.
 - Truy vấn dữ liệu theo userId từ session.
@@ -303,16 +315,18 @@ Kết quả kiểm thử Component Testing trên local (21/12/2026):
 - Tính xu hướng chi tiêu giữa tháng hiện tại và tháng trước.
 - Không tính tỷ lệ thay đổi khi chi tiêu tháng trước bằng 0.
 - Không thay đổi database schema cho tính năng Monthly Comparison.
+- Dùng next-themes trong Root Layout; hỗ trợ Sáng, Tối, Hệ thống (mặc định), đồng bộ Sonner với theme đang áp dụng và xử lý khác biệt SSR/hydration của bộ chọn.
+- Dùng npm overrides để ghim mysql2 3.25.0, không nâng hoặc hạ major version Prisma.
 
 ## Giới hạn hiện tại
 
 - FP3 đã được nghiệm thu trên production.
 - Phiên bản hoàn chỉnh v1.0 đang trong quá trình phát triển.
-- Tài khoản email hiện có cần thực hiện liên kết GitHub khi không thể liên kết tự động.- Thông báo mốc tiết kiệm chưa được nghiệm thu trên production.
+- Tài khoản email hiện có cần thực hiện liên kết GitHub khi không thể liên kết tự động.
 - Nếu kết nối bị gián đoạn sau khi database ghi nhận mốc nhưng trước khi client nhận kết quả, toast có thể không xuất hiện.
-- Trình duyệt có thể bỏ qua thuộc tính autocomplete="off".
 - Monthly Comparison sử dụng phạm vi cố định 6 tháng gần nhất.
 - Số liệu tháng hiện tại chưa phản ánh một tháng hoàn chỉnh.
+- Lựa chọn theme lưu theo trình duyệt, không đồng bộ theo tài khoản trên các thiết bị.
 
 ## Nhật ký sử dụng AI
 
