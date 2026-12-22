@@ -25,6 +25,8 @@
   --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
+  --color-status-success: var(--status-success);
+  --color-status-error: var(--status-error);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
@@ -65,7 +67,10 @@
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
+  --input: #71717a;
+  --keyboard-focus: #1d4ed8;
+  --status-success: #166534;
+  --status-error: #b91c1c;
   --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -100,7 +105,10 @@
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --input: #a1a1aa;
+  --keyboard-focus: #93c5fd;
+  --status-success: #86efac;
+  --status-error: #fca5a5;
   --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -127,4 +135,36 @@
   html {
     @apply font-sans;
   }
+  :focus-visible,
+  [data-slot="chart"]:focus-within {
+    outline: 2px solid var(--keyboard-focus);
+    outline-offset: 2px;
+  }
+  :where(main button, main input:not([type="hidden"]), main select, main textarea) {
+    min-height: 44px;
+  }
+  :where(main nav a) {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
+/* A keyboard user can skip the theme selector and page navigation. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 50;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--keyboard-focus);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--foreground);
+  transform: translateY(calc(-100% - 1.5rem));
+}
+
+.skip-link:focus {
+  transform: none;
 }

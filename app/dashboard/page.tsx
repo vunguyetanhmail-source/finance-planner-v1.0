@@ -88,10 +88,10 @@ const expensesByCategory =
   );
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 p-6 sm:p-8">
+    <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-5xl space-y-8 p-6 sm:p-8">
       <SavingsMilestoneNotifier key={user.id} />
       <header>
-        <nav className="mt-4 flex gap-4">
+        <nav aria-label="Điều hướng chính" className="mt-4 flex flex-wrap gap-x-4">
           <Link href="/transactions" className="underline">
             Giao dịch
           </Link>

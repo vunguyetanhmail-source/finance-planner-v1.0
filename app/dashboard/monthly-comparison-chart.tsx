@@ -128,7 +128,12 @@ export function MonthlyComparisonChart({ rows }: Props) {
         <p className="mt-1 text-sm">{trendMessage}</p>
       </div>
 
-      <div className="mt-4 overflow-x-auto">
+      <div
+        role="region"
+        aria-label="Bảng thu chi từng tháng (cuộn ngang nếu cần)"
+        tabIndex={0}
+        className="mt-4 min-w-0 overflow-x-auto"
+      >
         <table className="w-full text-sm">
           <caption className="sr-only">
             Bảng thu chi từng tháng, đơn vị VND

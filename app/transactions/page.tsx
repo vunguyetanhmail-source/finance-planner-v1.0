@@ -34,12 +34,20 @@ export default async function TransactionsPage({
   });
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 p-6 sm:p-8">
+    <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-5xl space-y-6 p-6 sm:p-8">
       <SavingsMilestoneNotifier key={user.id} />
       <header className="space-y-2">
-        <Link href="/dashboard" className="text-sm underline">
-          Về Dashboard
-        </Link>
+        <nav aria-label="Điều hướng chính" className="flex flex-wrap gap-x-4 text-sm">
+          <Link href="/dashboard" className="underline">
+            Về Dashboard
+          </Link>
+          <Link href="/login" className="underline">
+            Quản lý tài khoản
+          </Link>
+          <Link href="/wishlist" className="underline">
+            Wishlist
+          </Link>
+        </nav>
 
         <h1 className="text-3xl font-bold">
           Quản lý giao dịch
@@ -53,13 +61,6 @@ export default async function TransactionsPage({
           Xin chào, {user.name}
         </p>
 
-        <Link href="/login" className="text-sm underline">
-          Quản lý tài khoản
-        </Link>
-
-        <Link href="/wishlist" className="text-sm underline">
-          Wishlist
-        </Link>
       </header>
 
       <TransactionForm />

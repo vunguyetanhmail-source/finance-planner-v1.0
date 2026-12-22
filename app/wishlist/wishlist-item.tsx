@@ -27,8 +27,8 @@ export function WishlistItem({
   return (
     <div className="space-y-3">
       <div className="flex items-start justify-between gap-3">
-        <div>
-          <h3 className="font-semibold">{item.name}</h3>
+        <div className="min-w-0">
+          <h3 className="break-words font-semibold">{item.name}</h3>
 
           <p className="text-sm opacity-70">
             Ưu tiên: {PRIORITY_LABELS[item.priority]}
