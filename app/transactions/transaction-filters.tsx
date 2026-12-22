@@ -36,7 +36,7 @@ export function TransactionFilters(filters: Filters) {
   }
 
   const inputClass =
-    "w-full rounded-lg border border-zinc-400/40 bg-transparent p-2";
+    "w-full rounded-lg border border-zinc-400/40 bg-background p-2 text-foreground";
 
   return (
     <section className="space-y-4 rounded-xl border border-zinc-400/30 p-5">

@@ -182,7 +182,7 @@ async function handleLinkGitHub() {
                 name="name"
                 autoComplete="name"
                 required
-                className="rounded-lg border p-2"
+                className="rounded-lg border bg-background p-2 text-foreground"
               />
             </label>
           )}
@@ -194,7 +194,7 @@ async function handleLinkGitHub() {
               type="email"
               autoComplete="email"
               required
-              className="rounded-lg border p-2"
+              className="rounded-lg border bg-background p-2 text-foreground"
             />
           </label>
 
@@ -209,7 +209,7 @@ async function handleLinkGitHub() {
               minLength={isSignUp ? 8 : undefined}
               maxLength={128}
               required
-              className="rounded-lg border p-2"
+              className="rounded-lg border bg-background p-2 text-foreground"
             />
           </label>
 
@@ -248,7 +248,7 @@ async function handleLinkGitHub() {
       )}
 
       {error && (
-        <p role="alert" className="mt-4 text-red-600">
+        <p role="alert" className="mt-4 text-red-600 dark:text-red-400">
           {error}
         </p>
       )}

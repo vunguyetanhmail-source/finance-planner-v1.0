@@ -87,7 +87,7 @@ export function WishlistList({
                     type="submit"
                     disabled={pending}
                     aria-label={`Xóa ${item.name}`}
-                    className="rounded-lg border border-red-600 px-3 py-1 text-red-600 disabled:opacity-50"
+                    className="rounded-lg border border-red-600 dark:border-red-400 px-3 py-1 text-red-600 dark:text-red-400 disabled:opacity-50"
                   >
                     Xóa
                   </button>

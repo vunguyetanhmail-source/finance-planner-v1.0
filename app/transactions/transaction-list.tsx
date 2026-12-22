@@ -63,7 +63,7 @@ export function TransactionList({
         <p
           role={state.ok ? "status" : "alert"}
           className={`mt-3 ${
-            state.ok ? "text-green-600" : "text-red-600"
+            state.ok ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"
           }`}
         >
           {state.message}
@@ -92,8 +92,8 @@ export function TransactionList({
                 <span
                   className={
                     transaction.type === "INCOME"
-                      ? "font-medium text-green-600"
-                      : "font-medium text-red-600"
+                      ? "font-medium text-green-600 dark:text-green-400"
+                      : "font-medium text-red-600 dark:text-red-400"
                   }
                 >
                   {transaction.type === "INCOME" ? "+" : "-"}
@@ -136,7 +136,7 @@ export function TransactionList({
                     <button
                       type="submit"
                       disabled={pending}
-                      className="rounded-lg border border-red-600 px-3 py-1 text-red-600 disabled:opacity-50"
+                      className="rounded-lg border border-red-600 dark:border-red-400 px-3 py-1 text-red-600 dark:text-red-400 disabled:opacity-50"
                     >
                       Xóa
                     </button>

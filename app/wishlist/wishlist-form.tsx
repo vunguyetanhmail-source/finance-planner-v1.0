@@ -74,7 +74,7 @@ export function WishlistForm({ item, onSaved }: Props) {
   const errors = state.errors ?? {};
 
   const inputClass =
-    "w-full rounded-lg border border-zinc-400/40 bg-transparent p-2";
+    "w-full rounded-lg border border-zinc-400/40 bg-background p-2 text-foreground";
 
   return (
     <form
@@ -117,7 +117,7 @@ export function WishlistForm({ item, onSaved }: Props) {
           <p
             id={`${prefix}-name-error`}
             role="alert"
-            className="text-sm text-red-600"
+            className="text-sm text-red-600 dark:text-red-400"
           >
             {errors.name[0]}
           </p>
@@ -153,7 +153,7 @@ export function WishlistForm({ item, onSaved }: Props) {
           <p
             id={`${prefix}-cost-error`}
             role="alert"
-            className="text-sm text-red-600"
+            className="text-sm text-red-600 dark:text-red-400"
           >
             {errors.cost[0]}
           </p>
@@ -197,7 +197,7 @@ export function WishlistForm({ item, onSaved }: Props) {
           <p
             id={`${prefix}-priority-error`}
             role="alert"
-            className="text-sm text-red-600"
+            className="text-sm text-red-600 dark:text-red-400"
           >
             {errors.priority[0]}
           </p>

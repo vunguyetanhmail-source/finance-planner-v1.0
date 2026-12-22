@@ -40,7 +40,7 @@ function FieldError({
   if (!messages?.length) return null;
 
   return (
-    <p id={id} role="alert" className="text-sm text-red-600">
+    <p id={id} role="alert" className="text-sm text-red-600 dark:text-red-400">
       {messages[0]}
     </p>
   );
@@ -106,7 +106,7 @@ const prefix = useId();
 const errors = state.errors ?? {};
 
   const inputClass =
-    "w-full rounded-lg border border-zinc-400/40 bg-transparent p-2";
+    "w-full rounded-lg border border-zinc-400/40 bg-background p-2 text-foreground";
 
   return (
     <form
@@ -276,7 +276,7 @@ const errors = state.errors ?? {};
       {state.message && (
         <p
           role={state.ok ? "status" : "alert"}
-          className={state.ok ? "text-green-600" : "text-red-600"}
+          className={state.ok ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}
         >
           {state.message}
         </p>
