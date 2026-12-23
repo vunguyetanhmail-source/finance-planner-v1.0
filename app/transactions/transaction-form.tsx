@@ -40,7 +40,7 @@ function FieldError({
   if (!messages?.length) return null;
 
   return (
-    <p id={id} role="alert" className="text-sm text-red-600 dark:text-red-400">
+    <p id={id} role="alert" className="text-sm text-status-error">
       {messages[0]}
     </p>
   );
@@ -106,16 +106,18 @@ const prefix = useId();
 const errors = state.errors ?? {};
 
   const inputClass =
-    "w-full rounded-lg border border-zinc-400/40 bg-background p-2 text-foreground";
+    "w-full rounded-lg border border-input bg-background p-2 text-foreground";
 
   return (
     <form
       action={formAction}
+      aria-labelledby={`${prefix}-heading`}
       className="grid gap-4 rounded-xl border border-zinc-400/30 p-5"
     >
-      <h2 className="text-xl font-semibold">
+      <h2 id={`${prefix}-heading`} className="text-xl font-semibold">
         {editing ? "Sửa giao dịch" : "Thêm giao dịch"}
       </h2>
+      <p className="text-sm">Các trường đều bắt buộc.</p>
 
       {transaction && (
         <input
@@ -133,6 +135,7 @@ const errors = state.errors ?? {};
         <select
           id={`${prefix}-type`}
           name="type"
+          aria-required="true"
           value={values.type}
           onChange={(event) => setField("type", event.target.value)}
           disabled={pending}
@@ -160,6 +163,7 @@ const errors = state.errors ?? {};
         <input
           id={`${prefix}-amount`}
           name="amount"
+          aria-required="true"
           inputMode="numeric"
           value={values.amount}
           onChange={(event) => setField("amount", event.target.value)}
@@ -186,6 +190,7 @@ const errors = state.errors ?? {};
         <input
           id={`${prefix}-description`}
           name="description"
+          aria-required="true"
           value={values.description}
           onChange={(event) => setField("description", event.target.value)}
           disabled={pending}
@@ -212,6 +217,7 @@ const errors = state.errors ?? {};
         <select
           id={`${prefix}-category`}
           name="category"
+          aria-required="true"
           value={values.category}
           onChange={(event) => setField("category", event.target.value)}
           disabled={pending}
@@ -244,6 +250,7 @@ const errors = state.errors ?? {};
         <input
           id={`${prefix}-date`}
           name="date"
+          aria-required="true"
           type="date"
           value={values.date}
           onChange={(event) => setField("date", event.target.value)}
@@ -276,7 +283,7 @@ const errors = state.errors ?? {};
       {state.message && (
         <p
           role={state.ok ? "status" : "alert"}
-          className={state.ok ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}
+          className={state.ok ? "text-status-success" : "text-status-error"}
         >
           {state.message}
         </p>

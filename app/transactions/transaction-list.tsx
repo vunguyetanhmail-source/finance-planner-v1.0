@@ -55,7 +55,7 @@ export function TransactionList({
         Danh sách giao dịch
       </h2>
 
-      <p className="mt-2 text-sm opacity-70">
+      <p role="status" className="mt-2 text-sm opacity-70">
         {transactions.length} giao dịch
       </p>
 
@@ -63,7 +63,7 @@ export function TransactionList({
         <p
           role={state.ok ? "status" : "alert"}
           className={`mt-3 ${
-            state.ok ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"
+            state.ok ? "text-status-success" : "text-status-error"
           }`}
         >
           {state.message}
@@ -77,8 +77,8 @@ export function TransactionList({
           {transactions.map((transaction) => (
             <li key={transaction.id} className="space-y-4 py-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="font-medium">
+                <div className="min-w-0">
+                  <p className="break-words font-medium">
                     {transaction.description}
                   </p>
 
@@ -92,10 +92,13 @@ export function TransactionList({
                 <span
                   className={
                     transaction.type === "INCOME"
-                      ? "font-medium text-green-600 dark:text-green-400"
-                      : "font-medium text-red-600 dark:text-red-400"
+                      ? "font-medium text-status-success"
+                      : "font-medium text-status-error"
                   }
                 >
+                  <span className="sr-only">
+                    {transaction.type === "INCOME" ? "Thu nhập: " : "Chi tiêu: "}
+                  </span>
                   {transaction.type === "INCOME" ? "+" : "-"}
                   {formatVND(transaction.amount)}
                 </span>
@@ -103,6 +106,10 @@ export function TransactionList({
                 <div className="flex gap-2">
                   <button
                     type="button"
+                    aria-expanded={editingId === transaction.id}
+                    aria-label={editingId === transaction.id
+                      ? `Đóng form sửa giao dịch ${transaction.description}`
+                      : `Sửa giao dịch ${transaction.description}`}
                     onClick={() =>
                       setEditingId(
                         editingId === transaction.id
@@ -110,7 +117,7 @@ export function TransactionList({
                           : transaction.id
                       )
                     }
-                    className="rounded-lg border px-3 py-1"
+                    className="rounded-lg border border-input px-3 py-1"
                   >
                     {editingId === transaction.id ? "Đóng" : "Sửa"}
                   </button>
@@ -135,8 +142,9 @@ export function TransactionList({
 
                     <button
                       type="submit"
+                      aria-label={`Xóa giao dịch ${transaction.description}`}
                       disabled={pending}
-                      className="rounded-lg border border-red-600 dark:border-red-400 px-3 py-1 text-red-600 dark:text-red-400 disabled:opacity-50"
+                      className="rounded-lg border border-status-error px-3 py-1 text-status-error disabled:opacity-50"
                     >
                       Xóa
                     </button>

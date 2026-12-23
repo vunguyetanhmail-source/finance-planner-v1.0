@@ -29,7 +29,7 @@ export function ThemeSelector() {
           value={selected}
           onChange={(event) => setTheme(event.target.value)}
           disabled={!hydrated}
-          className="rounded-lg border border-zinc-400/60 bg-background px-3 py-2 text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400 disabled:opacity-50"
+          className="rounded-lg border border-input bg-background px-3 py-2 text-foreground min-h-11 disabled:opacity-50"
         >
           <option value="light">Sáng</option>
           <option value="dark">Tối</option>
@@ -56,6 +56,9 @@ function ThemedToaster() {
 export function AppThemeProvider({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <a href="#main-content" className="skip-link">
+        Chuyển đến nội dung chính
+      </a>
       <ThemeSelector />
       {children}
       <ThemedToaster />

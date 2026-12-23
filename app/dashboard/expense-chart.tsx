@@ -131,7 +131,12 @@ export function ExpenseChart({ expenses }: Props) {
               </PieChart>
             </ChartContainer>
 
-            <div className="overflow-x-auto">
+            <div
+              role="region"
+              aria-label="Bảng chi tiêu theo danh mục (cuộn ngang nếu cần)"
+              tabIndex={0}
+              className="min-w-0 overflow-x-auto"
+            >
               <table className="w-full text-sm">
                 <caption className="sr-only">
                   Bảng chi tiêu theo danh mục trong tháng hiện tại

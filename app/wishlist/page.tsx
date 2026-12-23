@@ -58,10 +58,10 @@ export default async function WishlistPage() {
   );
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 p-6 sm:p-8">
+    <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-5xl space-y-6 p-6 sm:p-8">
       <SavingsMilestoneNotifier key={user.id} />
       <header className="space-y-2">
-        <nav className="flex gap-4 text-sm">
+        <nav aria-label="Điều hướng chính" className="flex flex-wrap gap-x-4 text-sm">
           <Link href="/dashboard" className="underline">
             Về Dashboard
           </Link>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { deleteWishlistItem } from "./actions";
@@ -16,6 +16,8 @@ export function WishlistList({
 }) {
   const [editingId, setEditingId] =
     useState<string | null>(null);
+
+  const editTrigger = useRef<{ id: string; button: HTMLButtonElement } | null>(null);
 
   const [state, deleteAction, pending] =
     useActionState(deleteWishlistItem, {});
@@ -37,7 +39,10 @@ export function WishlistList({
       </h2>
 
       {state.message && (
-        <p role={state.ok ? "status" : "alert"}>
+        <p
+          role={state.ok ? "status" : "alert"}
+          className={state.ok ? "text-status-success" : "text-status-error"}
+        >
           {state.message}
         </p>
       )}
@@ -59,12 +64,17 @@ export function WishlistList({
                 <button
                   type="button"
                   aria-expanded={editingId === item.id}
-                  onClick={() =>
-                    setEditingId(
-                      editingId === item.id ? null : item.id,
-                    )
-                  }
-                  className="rounded-lg border px-3 py-1"
+                  aria-label={editingId === item.id
+                    ? `Đóng form sửa ${item.name}`
+                    : `Sửa ${item.name}`}
+                  onClick={(event) => {
+                    const opening = editingId !== item.id;
+                    editTrigger.current = opening
+                      ? { id: item.id, button: event.currentTarget }
+                      : null;
+                    setEditingId(opening ? item.id : null);
+                  }}
+                  className="rounded-lg border border-input px-3 py-1"
                 >
                   {editingId === item.id ? "Đóng" : "Sửa"}
                 </button>
@@ -87,7 +97,7 @@ export function WishlistList({
                     type="submit"
                     disabled={pending}
                     aria-label={`Xóa ${item.name}`}
-                    className="rounded-lg border border-red-600 dark:border-red-400 px-3 py-1 text-red-600 dark:text-red-400 disabled:opacity-50"
+                    className="rounded-lg border border-status-error px-3 py-1 text-status-error disabled:opacity-50"
                   >
                     Xóa
                   </button>
@@ -98,11 +108,15 @@ export function WishlistList({
                 <WishlistForm
                     key={item.id}
                     item={item}
-                    onSaved={() =>
-                    setEditingId((current) =>
+                    onSaved={() => {
+                      if (editTrigger.current?.id === item.id) {
+                        editTrigger.current.button.focus();
+                        editTrigger.current = null;
+                      }
+                      setEditingId((current) =>
                         current === item.id ? null : current,
-                    )
-                    }
+                      );
+                    }}
                 />
                 )}
             </li>

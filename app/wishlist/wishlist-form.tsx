@@ -74,16 +74,18 @@ export function WishlistForm({ item, onSaved }: Props) {
   const errors = state.errors ?? {};
 
   const inputClass =
-    "w-full rounded-lg border border-zinc-400/40 bg-background p-2 text-foreground";
+    "w-full rounded-lg border border-input bg-background p-2 text-foreground";
 
   return (
     <form
       action={formAction}
+      aria-labelledby={`${prefix}-heading`}
       className="grid gap-4 rounded-xl border border-zinc-400/30 p-5"
     >
-      <h2 className="text-xl font-semibold">
+      <h2 id={`${prefix}-heading`} className="text-xl font-semibold">
         {editing ? "Sửa món đồ" : "Thêm món đồ mong muốn"}
       </h2>
+      <p className="text-sm">Các trường đều bắt buộc.</p>
 
       {item && (
         <input type="hidden" name="id" value={item.id} />
@@ -97,6 +99,7 @@ export function WishlistForm({ item, onSaved }: Props) {
         <input
           id={`${prefix}-name`}
           name="name"
+          aria-required="true"
           value={values.name}
             onChange={(event) =>
             setValues((prev) => ({
@@ -117,7 +120,7 @@ export function WishlistForm({ item, onSaved }: Props) {
           <p
             id={`${prefix}-name-error`}
             role="alert"
-            className="text-sm text-red-600 dark:text-red-400"
+            className="text-sm text-status-error"
           >
             {errors.name[0]}
           </p>
@@ -132,6 +135,7 @@ export function WishlistForm({ item, onSaved }: Props) {
         <input
           id={`${prefix}-cost`}
           name="cost"
+          aria-required="true"
           inputMode="numeric"
           value={values.cost}
             onChange={(event) =>
@@ -153,7 +157,7 @@ export function WishlistForm({ item, onSaved }: Props) {
           <p
             id={`${prefix}-cost-error`}
             role="alert"
-            className="text-sm text-red-600 dark:text-red-400"
+            className="text-sm text-status-error"
           >
             {errors.cost[0]}
           </p>
@@ -168,6 +172,7 @@ export function WishlistForm({ item, onSaved }: Props) {
         <select
           id={`${prefix}-priority`}
           name="priority"
+          aria-required="true"
           value={values.priority}
             onChange={(event) =>
             setValues((prev) => ({
@@ -197,7 +202,7 @@ export function WishlistForm({ item, onSaved }: Props) {
           <p
             id={`${prefix}-priority-error`}
             role="alert"
-            className="text-sm text-red-600 dark:text-red-400"
+            className="text-sm text-status-error"
           >
             {errors.priority[0]}
           </p>
@@ -217,7 +222,10 @@ export function WishlistForm({ item, onSaved }: Props) {
       </button>
 
       {state.message && (
-        <p role={state.ok ? "status" : "alert"}>
+        <p
+          role={state.ok ? "status" : "alert"}
+          className={state.ok ? "text-status-success" : "text-status-error"}
+        >
           {state.message}
         </p>
       )}

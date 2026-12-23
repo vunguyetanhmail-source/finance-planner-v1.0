@@ -118,14 +118,14 @@ async function handleLinkGitHub() {
 
   if (isPending) {
     return (
-      <main className="p-8">
+      <main id="main-content" tabIndex={-1} className="p-8">
         <p role="status">Đang kiểm tra phiên đăng nhập...</p>
       </main>
     );
   }
 
   return (
-    <main className="mx-auto w-full max-w-md p-6 sm:p-8">
+    <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-md p-6 sm:p-8">
       <h1 className="mb-6 text-3xl font-bold">
         Finance Planner
       </h1>
@@ -155,7 +155,7 @@ async function handleLinkGitHub() {
             type="button"
             onClick={handleLinkGitHub}
             disabled={pending}
-            className="rounded-lg border px-4 py-2"
+            className="rounded-lg border border-input px-4 py-2"
           >
             Liên kết tài khoản GitHub
           </button>
@@ -164,7 +164,7 @@ async function handleLinkGitHub() {
             type="button"
             onClick={handleSignOut}
             disabled={pending}
-            className="rounded-lg border px-4 py-2"
+            className="rounded-lg border border-input px-4 py-2"
           >
             {pending ? "Đang xử lý..." : "Đăng xuất"}
           </button>
@@ -182,7 +182,7 @@ async function handleLinkGitHub() {
                 name="name"
                 autoComplete="name"
                 required
-                className="rounded-lg border bg-background p-2 text-foreground"
+                className="rounded-lg border border-input bg-background p-2 text-foreground"
               />
             </label>
           )}
@@ -194,7 +194,7 @@ async function handleLinkGitHub() {
               type="email"
               autoComplete="email"
               required
-              className="rounded-lg border bg-background p-2 text-foreground"
+              className="rounded-lg border border-input bg-background p-2 text-foreground"
             />
           </label>
 
@@ -209,7 +209,7 @@ async function handleLinkGitHub() {
               minLength={isSignUp ? 8 : undefined}
               maxLength={128}
               required
-              className="rounded-lg border bg-background p-2 text-foreground"
+              className="rounded-lg border border-input bg-background p-2 text-foreground"
             />
           </label>
 
@@ -239,7 +239,7 @@ async function handleLinkGitHub() {
                 type="button"
                 onClick={handleGitHubSignIn}
                 disabled={pending}
-                className="w-full rounded-lg border p-3 font-medium"
+                className="w-full rounded-lg border border-input p-3 font-medium"
             >
                 Đăng nhập với GitHub
             </button>
@@ -248,7 +248,7 @@ async function handleLinkGitHub() {
       )}
 
       {error && (
-        <p role="alert" className="mt-4 text-red-600 dark:text-red-400">
+        <p role="alert" className="mt-4 text-status-error">
           {error}
         </p>
       )}

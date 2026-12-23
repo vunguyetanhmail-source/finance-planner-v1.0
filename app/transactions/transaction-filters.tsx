@@ -36,7 +36,7 @@ export function TransactionFilters(filters: Filters) {
   }
 
   const inputClass =
-    "w-full rounded-lg border border-zinc-400/40 bg-background p-2 text-foreground";
+    "w-full rounded-lg border border-input bg-background p-2 text-foreground";
 
   return (
     <section className="space-y-4 rounded-xl border border-zinc-400/30 p-5">
@@ -135,7 +135,7 @@ export function TransactionFilters(filters: Filters) {
         onClick={() =>
           router.replace("/transactions")
         }
-        className="rounded-lg border px-4 py-2 text-sm"
+        className="rounded-lg border border-input px-4 py-2 text-sm"
       >
         Đặt lại bộ lọc
       </button>
