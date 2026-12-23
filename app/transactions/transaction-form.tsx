@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useId, useState } from "react";
+import { startTransition, useActionState, useId, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import { Category } from "@/generated/prisma/enums";
@@ -105,12 +105,20 @@ const [state, formAction, pending] = useActionState(
 const prefix = useId();
 const errors = state.errors ?? {};
 
+  // Truyền thẳng action={formAction} thì React tự reset form sau khi action chạy xong,
+  // khiến <select> về giá trị mặc định dù state không đổi. Tự gửi form để tránh reset.
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    startTransition(() => formAction(formData));
+  }
+
   const inputClass =
     "w-full rounded-lg border border-input bg-background p-2 text-foreground";
 
   return (
     <form
-      action={formAction}
+      onSubmit={handleSubmit}
       aria-labelledby={`${prefix}-heading`}
       className="grid gap-4 rounded-xl border border-zinc-400/30 p-5"
     >
