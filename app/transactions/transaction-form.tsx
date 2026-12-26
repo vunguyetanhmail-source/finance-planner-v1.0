@@ -276,7 +276,7 @@ const inputClass =
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-blue-700 p-3 font-medium text-white disabled:opacity-50"
+        className="rounded-lg bg-primary p-3 font-medium text-primary-foreground disabled:opacity-50"
       >
         {pending
           ? "Đang xử lý..."

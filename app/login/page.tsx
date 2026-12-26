@@ -133,13 +133,12 @@ async function handleLinkGitHub() {
         <ThemeSelector />
       </div>
     )}
-      
       <h1 className="mb-6 text-3xl font-bold">
         Finance Planner
       </h1>
 
       {session ? (
-        <section className="space-y-4">
+        <section className="space-y-4 rounded-2xl bg-card p-6 text-card-foreground">
           <h2 className="text-xl font-semibold">
             Xin chào, {session.user.name}
           </h2>
@@ -153,7 +152,7 @@ async function handleLinkGitHub() {
           <p className="text-sm">
             <Link
               href="/dashboard"
-              className="block rounded-lg bg-blue-700 p-3 text-center text-white"
+              className="block rounded-lg bg-primary p-3 text-center text-primary-foreground"
             >
               Về Dashboard
             </Link>
@@ -178,7 +177,7 @@ async function handleLinkGitHub() {
           </button>
         </section>
       ) : (
-        <form onSubmit={handleSubmit} className="grid gap-4">
+        <form onSubmit={handleSubmit} className="grid gap-4 rounded-2xl bg-card p-6 text-card-foreground">
           <h2 className="text-xl font-semibold">
             {label}
           </h2>
@@ -224,7 +223,7 @@ async function handleLinkGitHub() {
           <button
             type="submit"
             disabled={pending}
-            className="rounded-lg bg-blue-700 p-3 text-white"
+            className="rounded-lg bg-primary p-3 text-primary-foreground"
           >
             {pending ? "Đang xử lý..." : label}
           </button>

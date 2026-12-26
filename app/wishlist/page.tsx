@@ -57,7 +57,7 @@ export default async function WishlistPage() {
 
   return (
     <AppShell>
-    <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-5xl space-y-6 p-6 sm:p-8">
+    <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-6xl space-y-6 p-6 sm:p-8">
       <SavingsMilestoneNotifier key={user.id} />
       <header className="space-y-2">
 
@@ -68,12 +68,12 @@ export default async function WishlistPage() {
         <p>Mục tiêu tiết kiệm của {user.name}</p>
       </header>
 
-      <section className="rounded-2xl bg-card p-5 text-card-foreground">
-        <h2 className="text-sm opacity-70">
+      <section className="rounded-2xl bg-primary p-6 text-primary-foreground">
+        <h2 className="text-sm">
           Số dư hiện tại
         </h2>
 
-        <p className="mt-2 text-2xl font-bold tabular-nums">
+        <p className="mt-2 text-4xl font-bold">
           {formatVND(balance)}
         </p>
       </section>
