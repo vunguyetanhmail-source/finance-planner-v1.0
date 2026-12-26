@@ -9,9 +9,17 @@ hỗ trợ theo dõi thu chi, phân tích chi tiêu và lập mục tiêu tiết
 
 ## Ảnh chụp
 
-![alt text](dashboard-light.png)
-![alt text](transactions.png)
-![alt text](wishlist.png)
+### Dashboard
+
+![Trang Dashboard với số dư, biểu đồ so sánh thu chi và chi tiêu theo danh mục](dashboard-light.png)
+
+### Giao dịch
+
+![Trang Giao dịch với form thêm, bộ lọc và danh sách giao dịch](transactions.png)
+
+### Wishlist
+
+![Trang Wishlist với form thêm và tiến độ tiết kiệm từng món](wishlist.png)
 
 ## Công nghệ
 
@@ -19,6 +27,8 @@ hỗ trợ theo dõi thu chi, phân tích chi tiêu và lập mục tiêu tiết
 - React 19
 - TypeScript
 - Tailwind CSS 4
+- shadcn/ui (Radix)
+- Recharts
 - next-themes
 - PostgreSQL – Neon
 - Prisma ORM 7.10.1
@@ -210,7 +220,15 @@ Kết quả kiểm thử Light/Dark Mode và dependency trên local (22/12/2026)
 - Giữ nguyên Prisma 7.10.1; cập nhật dependency gián tiếp mysql2 lên 3.25.0 bằng npm overrides để xử lý cảnh báo GHSA-f763-mv98-7rv9.
 - npm audit và npm audit --omit=dev: 0 vulnerabilities tại thời điểm kiểm tra.
 - Prisma validate, Prisma generate, production build và git diff --check đều đạt.
-- Chờ CI và nghiệm thu Light/Dark Mode trên Vercel.
+
+Kết quả kiểm thử sửa lỗi form và giao diện mới trên local (26/12/2026):
+
+- 158/158 tests passed (20 test files).
+- 4 regression test cho lỗi ô chọn tự về mặc định sau khi gửi form.
+- 1 component test cho menu chung và 4 unit test cho hàm bỏ các tháng trống ở đầu biểu đồ.
+- Kiểm tra thủ công ở theme Sáng, Tối và khung 390px: không tràn ngang, menu dưới không che nội dung.
+- Kiểm tra bằng bàn phím: di chuyển bằng Tab, Enter và luôn thấy viền focus.
+- Lint, typecheck và production build đạt.
 
 ## Checklist tính năng
 
@@ -271,12 +289,13 @@ Kết quả kiểm thử Light/Dark Mode và dependency trên local (22/12/2026)
 - [x] Component Testing bằng React Testing Library.
 - [x] Light/Dark Mode bằng next-themes.
 - [x] Kiểm thử Light/Dark Mode trên development.
+- [x] Giao diện mới: menu chung, bố cục hai cột và hỗ trợ màn hình điện thoại.
 - [ ] Kiểm thử Light/Dark Mode trên production.
-- [ ] Rà soát Accessibility.
-- [ ] Hoàn thiện README.md và AI_LOG.md.
+- [x] Rà soát Accessibility.
+- [x] Hoàn thiện README.md và AI_LOG.md.
 - [ ] Kiểm thử nghiệm thu v1.0 trên production.
-- [ ] GitHub Actions CI xanh cho bản phát hành cuối.
-- [ ] Git tag v1.0.
+- [x] GitHub Actions CI xanh cho bản phát hành cuối.
+- [x] Git tag v1.0.
 
 ## Quyết định kỹ thuật
 
@@ -296,7 +315,7 @@ Kết quả kiểm thử Light/Dark Mode và dependency trên local (22/12/2026)
 - API dữ liệu cá nhân sử dụng Cache-Control: private, no-store.
 - Tiến độ tiết kiệm là dữ liệu dẫn xuất từ số dư hiện tại và giá món đồ, không lưu trực tiếp trong database.
 - Tái sử dụng WishlistItem trên trang Wishlist và Dashboard.
-- Sử dụng controlled form để giữ dữ liệu khi validation thất bại và đóng form khi cập nhật thành công.
+- Đóng form sửa khi cập nhật thành công.
 - Làm mới các route phụ thuộc bằng revalidatePath sau thao tác ghi.
 - Sử dụng shadcn/ui (Radix – Nova) và Recharts.
 - Tính tỷ lệ chi tiêu từ dữ liệu giao dịch trong tháng hiện tại.
@@ -304,7 +323,7 @@ Kết quả kiểm thử Light/Dark Mode và dependency trên local (22/12/2026)
 - Xác định mốc tiết kiệm bằng hàm thuần có unit test.
 - Lưu mốc thông báo cao nhất trong lastNotifiedMilestone để duy trì trạng thái qua reload, đăng xuất và nhiều thiết bị.
 - Sử dụng updateMany với điều kiện theo userId và mốc cũ để hạn chế thông báo lặp khi có nhiều yêu cầu đồng thời.
-- Sử dụng Controlled Components cho TransactionForm để giữ dữ liệu khi validation thất bại.
+- Sử dụng Controlled Components kết hợp onSubmit và startTransition cho TransactionForm và WishlistForm, để ô chọn không bị React 19 reset sau khi gửi form.
 - Sử dụng sslmode=verify-full cho kết nối Neon.
 - Tổng hợp thu nhập và chi tiêu theo 6 tháng lịch gần nhất, sử dụng múi giờ Việt Nam UTC+7.
 - Truy vấn dữ liệu theo userId từ session.
@@ -314,16 +333,18 @@ Kết quả kiểm thử Light/Dark Mode và dependency trên local (22/12/2026)
 - Không thay đổi database schema cho tính năng Monthly Comparison.
 - Dùng next-themes trong Root Layout; hỗ trợ Sáng, Tối, Hệ thống (mặc định), đồng bộ Sonner với theme đang áp dụng và xử lý khác biệt SSR/hydration của bộ chọn.
 - Dùng npm overrides để ghim mysql2 3.25.0, không nâng hoặc hạ major version Prisma.
+- Dùng font Be Vietnam Pro qua next/font để hiển thị tốt tiếng Việt.
+- Khai báo màu bằng token trong globals.css cho cả hai theme, không gắn màu trực tiếp trong từng trang.
+- Dùng AppShell và AppNav làm menu chung: thanh bên trên màn hình rộng, thanh dưới trên điện thoại.
 
 ## Giới hạn hiện tại
 
-- FP3 đã được nghiệm thu trên production.
-- Phiên bản hoàn chỉnh v1.0 đang trong quá trình phát triển.
 - Tài khoản email hiện có cần thực hiện liên kết GitHub khi không thể liên kết tự động.
 - Nếu kết nối bị gián đoạn sau khi database ghi nhận mốc nhưng trước khi client nhận kết quả, toast có thể không xuất hiện.
 - Monthly Comparison sử dụng phạm vi cố định 6 tháng gần nhất.
 - Số liệu tháng hiện tại chưa phản ánh một tháng hoàn chỉnh.
 - Lựa chọn theme lưu theo trình duyệt, không đồng bộ theo tài khoản trên các thiết bị.
+- Form giao dịch và Wishlist cần JavaScript để gửi dữ liệu.
 
 ## Nhật ký sử dụng AI
 
