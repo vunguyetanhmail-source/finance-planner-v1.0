@@ -2,7 +2,7 @@
 "use client";
 
 import { toast } from "sonner";
-import { useActionState, useId, useState } from "react";
+import { startTransition, useActionState, useId, useState, type FormEvent } from "react";
 import type { WishlistFormState } from "@/lib/wishlist-validation";
 
 import {
@@ -72,13 +72,18 @@ export function WishlistForm({ item, onSaved }: Props) {
     );
 
   const errors = state.errors ?? {};
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  startTransition(() => formAction(formData));
+}
 
   const inputClass =
     "w-full rounded-lg border border-input bg-background p-2 text-foreground";
 
   return (
     <form
-      action={formAction}
+      onSubmit={handleSubmit}
       aria-labelledby={`${prefix}-heading`}
       className="grid gap-4 rounded-xl border border-zinc-400/30 p-5"
     >
