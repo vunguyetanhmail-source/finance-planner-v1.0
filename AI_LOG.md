@@ -50,6 +50,6 @@
 
 ## Tự đánh giá cuối bài
 
-- Phần mình tự làm hoàn toàn:
-- Phần AI giúp nhiều nhất và mình đã hiểu nó thế nào:
-- Một lần AI sai và cách mình phát hiện:
+- Phần mình tự làm hoàn toàn: Mình trực tiếp kiểm thử các chức năng trên trình duyệt, nhập dữ liệu hợp lệ và không hợp lệ, đối chiếu kết quả hiển thị với dữ liệu mong đợi. Mình cũng sử dụng hai tài khoản khác nhau để kiểm tra khả năng truy cập trái phép dữ liệu của người dùng khác. Ở phần giao diện, mình tự chọn ảnh tham khảo, tự rà soát hai theme và màn hình điện thoại, từ đó phát hiện menu dưới bị trong suốt, chữ khó đọc ở theme Tối và bố cục trang Tài khoản chưa hợp lý. Phần lớn code được viết với hướng dẫn hoặc code mẫu của AI, đã khai báo ở bảng trên.
+- Phần AI giúp nhiều nhất và mình đã hiểu nó thế nào: AI hỗ trợ mình nhiều nhất trong việc triển khai backend, đặc biệt là xác thực và phân quyền. Mình hiểu được cách Better Auth quản lý session, cách requireUser() xác định người dùng đang đăng nhập và tại sao các truy vấn Prisma phải được giới hạn theo userId: nhờ vậy, dù biết id giao dịch của người khác thì cũng không sửa hay xóa được. Mình cũng hiểu vai trò của Server Actions, Zod trong kiểm tra dữ liệu phía server và cách kiểm chứng các chức năng bằng unit test kết hợp kiểm thử thủ công.
+- Một lần AI sai và cách mình phát hiện: Trong quá trình triển khai form giao dịch, phần code được AI hỗ trợ có lỗi khiến loại giao dịch tự chuyển về Chi tiêu (EXPENSE) khi dữ liệu nhập không hợp lệ. Mình phát hiện lỗi khi kiểm thử thủ công và cùng AI chuyển sang controlled components, nhưng cách này chưa đủ: các ô chọn vẫn tự về mặc định, vì React 19 reset form sau khi action chạy xong. Sau đó mình chuyển sang gửi form bằng onSubmit kết hợp startTransition, bổ sung regression test thì lỗi mới hết hẳn. Mình rút ra rằng cần kiểm tra lại hành vi thực tế sau khi sửa, không chỉ dựa vào test đang có.
