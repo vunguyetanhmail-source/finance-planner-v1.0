@@ -5,6 +5,7 @@ import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
 import { ThemeSelector } from "@/components/app-theme";
+import { ArrowLeft } from "lucide-react";
 
 export default function LoginPage() {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -127,54 +128,67 @@ async function handleLinkGitHub() {
   }
 
   const content = (
-    <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-md p-6 sm:p-8">
+    <main id="main-content" tabIndex={-1} className={`mx-auto w-full p-6 sm:p-8 ${session ? "max-w-2xl" : "max-w-md"}`}>
       {!session && (
       <div className="mb-6">
         <ThemeSelector />
       </div>
     )}
+      {session && (
+        <Link
+          href="/dashboard"
+          className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+        >
+          <ArrowLeft aria-hidden="true" className="size-4" />
+          Về Tổng quan
+        </Link>
+      )}
       <h1 className="mb-6 text-3xl font-bold">
-        Finance Planner
+        {session ? "Tài khoản" : "Finance Planner"}
       </h1>
 
       {session ? (
-        <section className="space-y-4 rounded-2xl bg-card p-6 text-card-foreground">
-          <h2 className="text-xl font-semibold">
-            Xin chào, {session.user.name}
-          </h2>
+        <section className="divide-y divide-border rounded-2xl bg-card px-6 text-card-foreground">
+          <div className="py-6">
+            <h2 className="text-xl font-semibold">{session.user.name}</h2>
+            <p className="mt-1 break-words text-sm text-muted-foreground">
+              {session.user.email}
+            </p>
+          </div>
 
-          <p>{session.user.email}</p>
-
-          <p role="status">
-            Bạn đã đăng nhập thành công.
-          </p>
-
-          <p className="text-sm">
-            <Link
-              href="/dashboard"
-              className="block rounded-lg bg-primary p-3 text-center text-primary-foreground"
+          <div className="flex flex-wrap items-center justify-between gap-4 py-5">
+            <div>
+              <h3 className="font-semibold">GitHub</h3>
+              <p className="text-sm text-muted-foreground">
+                Đăng nhập nhanh bằng tài khoản GitHub.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleLinkGitHub}
+              disabled={pending}
+              className="min-h-11 rounded-lg border border-input px-4 py-2 text-sm font-medium"
             >
-              Về Dashboard
-            </Link>
-          </p>
+              Liên kết GitHub
+            </button>
+          </div>
 
-          <button
-            type="button"
-            onClick={handleLinkGitHub}
-            disabled={pending}
-            className="rounded-lg border border-input px-4 py-2"
-          >
-            Liên kết tài khoản GitHub
-          </button>
-
+          <div className="flex flex-wrap items-center justify-between gap-4 py-5">
+          <div>
+            <h3 className="font-semibold">Phiên đăng nhập</h3>
+            <p className="text-sm text-muted-foreground">
+              Thoát tài khoản trên thiết bị này.
+            </p>
+          </div>
           <button
             type="button"
             onClick={handleSignOut}
             disabled={pending}
-            className="rounded-lg border border-input px-4 py-2"
+            className="min-h-11 rounded-lg border border-status-error px-4 py-2 text-sm font-medium text-status-error"
           >
             {pending ? "Đang xử lý..." : "Đăng xuất"}
           </button>
+        </div>
         </section>
       ) : (
         <form onSubmit={handleSubmit} className="grid gap-4 rounded-2xl bg-card p-6 text-card-foreground">
