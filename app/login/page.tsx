@@ -3,6 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
+import { AppShell } from "@/components/app-shell";
+import { ThemeSelector } from "@/components/app-theme";
 
 export default function LoginPage() {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -124,8 +126,14 @@ async function handleLinkGitHub() {
     );
   }
 
-  return (
+  const content = (
     <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-md p-6 sm:p-8">
+      {!session && (
+      <div className="mb-6">
+        <ThemeSelector />
+      </div>
+    )}
+      
       <h1 className="mb-6 text-3xl font-bold">
         Finance Planner
       </h1>

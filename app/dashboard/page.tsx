@@ -1,10 +1,5 @@
 import {
-  calculateBalance,
-  formatVND,
-  spendingByCategory,
-  getDateRange,
-  getMonthlyReportRange,
-  createMonthlyReport,
+  calculateBalance, formatVND, spendingByCategory, getDateRange, getMonthlyReportRange, createMonthlyReport,
 } from "@/lib/finance";
 import { requireUser } from "@/lib/dal";
 import Link from "next/link";
@@ -12,6 +7,7 @@ import { WishlistItem } from "../wishlist/wishlist-item";
 import { ExpenseChart } from "./expense-chart";
 import { MonthlyComparisonChart } from "./monthly-comparison-chart";
 import { SavingsMilestoneNotifier, } from "@/app/notifications/savings-milestone-notifier";
+import { AppShell } from "@/components/app-shell";
 
 export const dynamic = "force-dynamic"; // Yêu cầu Next.js render route tại thời điểm có request, thay vì tạo sẵn một phiên bản dashboard tĩnh trong quá trình build.
 export default async function DashboardPage() {
@@ -88,22 +84,10 @@ const expensesByCategory =
   );
 
   return (
+    <AppShell>
     <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-5xl space-y-8 p-6 sm:p-8">
       <SavingsMilestoneNotifier key={user.id} />
       <header>
-        <nav aria-label="Điều hướng chính" className="mt-4 flex flex-wrap gap-x-4">
-          <Link href="/transactions" className="underline">
-            Giao dịch
-          </Link>
-
-          <Link href="/login" className="underline">
-            Tài khoản
-          </Link>
-
-          <Link href="/wishlist" className="underline">
-            Wishlist
-          </Link>
-        </nav>
         <p className="text-sm opacity-70">
           Finance Planner
         </p>
@@ -180,5 +164,6 @@ const expensesByCategory =
         Finance Planner · Tổng quan tài chính cá nhân
       </footer>
     </main>
+    </AppShell>
   );
 }

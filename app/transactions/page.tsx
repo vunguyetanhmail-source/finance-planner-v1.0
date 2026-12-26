@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getDateRange } from "@/lib/finance";
 import { transactionFilterSchema } from "@/lib/validation";
 import { TransactionForm } from "./transaction-form";
@@ -6,6 +5,7 @@ import { TransactionList } from "./transaction-list";
 import { TransactionFilters } from "./transaction-filters";
 import { requireUser } from "@/lib/dal";
 import { SavingsMilestoneNotifier, } from "@/app/notifications/savings-milestone-notifier";
+import { AppShell } from "@/components/app-shell";
 
 export const dynamic = "force-dynamic";
 
@@ -34,20 +34,10 @@ export default async function TransactionsPage({
   });
 
   return (
+    <AppShell>
     <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-5xl space-y-6 p-6 sm:p-8">
       <SavingsMilestoneNotifier key={user.id} />
       <header className="space-y-2">
-        <nav aria-label="Điều hướng chính" className="flex flex-wrap gap-x-4 text-sm">
-          <Link href="/dashboard" className="underline">
-            Về Dashboard
-          </Link>
-          <Link href="/login" className="underline">
-            Quản lý tài khoản
-          </Link>
-          <Link href="/wishlist" className="underline">
-            Wishlist
-          </Link>
-        </nav>
 
         <h1 className="text-3xl font-bold">
           Quản lý giao dịch
@@ -78,5 +68,6 @@ export default async function TransactionsPage({
         }))}
       />
     </main>
+    </AppShell>
   );
 }

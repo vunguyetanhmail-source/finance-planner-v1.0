@@ -1,12 +1,10 @@
-import Link from "next/link";
-
 import { requireUser } from "@/lib/dal";
 import { calculateBalance, formatVND } from "@/lib/finance";
 
 import { WishlistForm } from "./wishlist-form";
 import { WishlistList } from "./wishlist-list";
 import { SavingsMilestoneNotifier, } from "@/app/notifications/savings-milestone-notifier";
-
+import { AppShell } from "@/components/app-shell";
 export const dynamic = "force-dynamic";
 
 export default async function WishlistPage() {
@@ -58,18 +56,10 @@ export default async function WishlistPage() {
   );
 
   return (
+    <AppShell>
     <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-5xl space-y-6 p-6 sm:p-8">
       <SavingsMilestoneNotifier key={user.id} />
       <header className="space-y-2">
-        <nav aria-label="Điều hướng chính" className="flex flex-wrap gap-x-4 text-sm">
-          <Link href="/dashboard" className="underline">
-            Về Dashboard
-          </Link>
-
-          <Link href="/transactions" className="underline">
-            Giao dịch
-          </Link>
-        </nav>
 
         <h1 className="text-3xl font-bold">
           Wishlist
@@ -92,5 +82,6 @@ export default async function WishlistPage() {
 
       <WishlistList items={items} balance={balance} />
     </main>
+    </AppShell>
   );
 }

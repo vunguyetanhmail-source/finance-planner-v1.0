@@ -22,14 +22,14 @@ export function ThemeSelector() {
     : "system";
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl justify-end px-6 pt-4 sm:px-8">
+    <div className="flex items-center justify-between gap-2 whitespace-nowrap text-sm">
       <label className="flex items-center gap-2 text-sm">
         Giao diện
         <select
           value={selected}
           onChange={(event) => setTheme(event.target.value)}
           disabled={!hydrated}
-          className="rounded-lg border border-input bg-background px-3 py-2 text-foreground min-h-11 disabled:opacity-50"
+          className="flex items-center justify-between gap-2 whitespace-nowrap text-sm"
         >
           <option value="light">Sáng</option>
           <option value="dark">Tối</option>
@@ -59,7 +59,6 @@ export function AppThemeProvider({ children }: { children: ReactNode }) {
       <a href="#main-content" className="skip-link">
         Chuyển đến nội dung chính
       </a>
-      <ThemeSelector />
       {children}
       <ThemedToaster />
     </ThemeProvider>
