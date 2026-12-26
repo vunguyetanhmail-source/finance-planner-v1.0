@@ -262,4 +262,5 @@ async function handleLinkGitHub() {
       )}
     </main>
   );
+  return session ? <AppShell>{content}</AppShell> : content;
 }
