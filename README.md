@@ -7,14 +7,11 @@ hỗ trợ theo dõi thu chi, phân tích chi tiêu và lập mục tiêu tiết
 
 **Production:** https://finance-planner-v1-0.vercel.app
 
-## Tiến độ
+## Ảnh chụp
 
-Giai đoạn hiện tại: Đã nghiệm thu các tính năng cốt lõi và Monthly Comparison trên production; hoàn thành Light/Dark Mode và xử lý cảnh báo dependency trên development. Tiếp tục rà soát Accessibility và nghiệm thu v1.0.
-
-- FP1: Database & Dashboard.
-- FP2: Transaction Management.
-- FP3: Authentication & Authorization.
-- v1.0: Wishlist, biểu đồ, thông báo mốc tiết kiệm, tính năng mở rộng và hoàn thiện sản phẩm.
+![alt text](dashboard-light.png)
+![alt text](transactions.png)
+![alt text](wishlist.png)
 
 ## Công nghệ
 
