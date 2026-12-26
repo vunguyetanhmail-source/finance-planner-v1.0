@@ -56,7 +56,7 @@ export function WishlistList({
           {items.map((item) => (
             <li
               key={item.id}
-              className="space-y-4 rounded-xl border border-zinc-400/30 p-5"
+              className="space-y-4 rounded-2xl bg-card p-5 text-card-foreground"
             >
               <WishlistItem item={item} balance={balance} />
 

@@ -39,7 +39,7 @@ export function TransactionFilters(filters: Filters) {
     "w-full rounded-lg border border-input bg-background p-2 text-foreground";
 
   return (
-    <section className="space-y-4 rounded-xl border border-zinc-400/30 p-5">
+    <section className="space-y-4 rounded-2xl bg-card p-5 text-card-foreground">
       <h2 className="text-xl font-semibold">
         Bộ lọc giao dịch
       </h2>

@@ -1,10 +1,5 @@
 import {
-  calculateBalance,
-  formatVND,
-  spendingByCategory,
-  getDateRange,
-  getMonthlyReportRange,
-  createMonthlyReport,
+  calculateBalance, formatVND, spendingByCategory, getDateRange, getMonthlyReportRange, createMonthlyReport,
 } from "@/lib/finance";
 import { requireUser } from "@/lib/dal";
 import Link from "next/link";
@@ -12,6 +7,7 @@ import { WishlistItem } from "../wishlist/wishlist-item";
 import { ExpenseChart } from "./expense-chart";
 import { MonthlyComparisonChart } from "./monthly-comparison-chart";
 import { SavingsMilestoneNotifier, } from "@/app/notifications/savings-milestone-notifier";
+import { AppShell } from "@/components/app-shell";
 
 export const dynamic = "force-dynamic"; // Yêu cầu Next.js render route tại thời điểm có request, thay vì tạo sẵn một phiên bản dashboard tĩnh trong quá trình build.
 export default async function DashboardPage() {
@@ -88,22 +84,10 @@ const expensesByCategory =
   );
 
   return (
-    <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-5xl space-y-8 p-6 sm:p-8">
+    <AppShell>
+    <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-6xl space-y-6 p-6 sm:p-8">
       <SavingsMilestoneNotifier key={user.id} />
       <header>
-        <nav aria-label="Điều hướng chính" className="mt-4 flex flex-wrap gap-x-4">
-          <Link href="/transactions" className="underline">
-            Giao dịch
-          </Link>
-
-          <Link href="/login" className="underline">
-            Tài khoản
-          </Link>
-
-          <Link href="/wishlist" className="underline">
-            Wishlist
-          </Link>
-        </nav>
         <p className="text-sm opacity-70">
           Finance Planner
         </p>
@@ -115,28 +99,28 @@ const expensesByCategory =
         </p>
       </header>
 
-      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-zinc-400/30 p-5">
-          <dt className="text-sm opacity-70">
+      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="rounded-2xl bg-primary p-6 text-primary-foreground sm:col-span-2">
+          <dt className="text-sm">
             Số dư hiện tại
           </dt>
-          <dd className="mt-2 text-2xl font-bold tabular-nums">
+          <dd className="mt-2 text-4xl font-bold sm:text-5xl">
             {formatVND(balance)}
           </dd>
         </div>
 
-        <div className="rounded-xl border border-zinc-400/30 p-5">
+        <div className="rounded-2xl bg-card p-5 text-card-foreground">
           <dt className="text-sm opacity-70">
-            Tổng thu
+            Tổng thu (tất cả thời gian)
           </dt>
           <dd className="mt-2 text-xl font-semibold tabular-nums">
             {formatVND(totalIncome)}
           </dd>
         </div>
 
-        <div className="rounded-xl border border-zinc-400/30 p-5">
+        <div className="rounded-2xl bg-card p-5 text-card-foreground">
           <dt className="text-sm opacity-70">
-            Tổng chi
+            Tổng chi (tất cả thời gian)
           </dt>
           <dd className="mt-2 text-xl font-semibold tabular-nums">
             {formatVND(totalExpense)}
@@ -144,11 +128,14 @@ const expensesByCategory =
         </div>
       </dl>
 
-      <ExpenseChart expenses={expensesByCategory} />
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px]">
+        <MonthlyComparisonChart rows={monthlyReport} />
 
-      <MonthlyComparisonChart rows={monthlyReport} />
+        <div className="xl:row-span-2">
+          <ExpenseChart expenses={expensesByCategory} />
+        </div>
 
-      <section className="rounded-xl border border-zinc-400/30 p-5">
+      <section className="rounded-2xl bg-card p-5 text-card-foreground">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-semibold">            Mục tiêu tiết kiệm
           </h2>
@@ -175,10 +162,12 @@ const expensesByCategory =
           </ul>
         )}
       </section>
+      </div>
 
       <footer className="text-sm opacity-70">
         Finance Planner · Tổng quan tài chính cá nhân
       </footer>
     </main>
+    </AppShell>
   );
 }

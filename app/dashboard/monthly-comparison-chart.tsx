@@ -1,7 +1,7 @@
 "use client";
 
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
-
+import { trimLeadingEmptyMonths } from "@/lib/finance";
 import {
   ChartContainer,
   ChartLegend,
@@ -17,8 +17,8 @@ import {
 } from "@/lib/finance";
 
 const chartConfig = {
-  income: { label: "Thu nhập", theme: { light: "#15803d", dark: "#4ade80" } },
-  expense: { label: "Chi tiêu", theme: { light: "#dc2626", dark: "#f87171" } },
+  income: { label: "Thu nhập", theme: { light: "#0c7a55", dark: "#2f9e78" } },
+  expense: { label: "Chi tiêu", theme: { light: "#ef7a35", dark: "#e06c2b" } },
 } satisfies ChartConfig;
 
 const compactAmount = new Intl.NumberFormat("vi-VN", {
@@ -61,7 +61,7 @@ export function MonthlyComparisonChart({ rows }: Props) {
   }
 
   return (
-    <section className="rounded-xl border border-zinc-400/30 p-5">
+    <section className="rounded-2xl bg-card p-5 text-card-foreground">
       <h2 className="text-xl font-semibold">
         So sánh thu chi – 6 tháng gần nhất
       </h2>
@@ -72,7 +72,7 @@ export function MonthlyComparisonChart({ rows }: Props) {
 
       {hasTransactions ? (
         <ChartContainer config={chartConfig} className="mt-4 h-[280px] w-full">
-          <BarChart accessibilityLayer data={rows}>
+          <BarChart accessibilityLayer data={trimLeadingEmptyMonths(rows)}>
             <CartesianGrid vertical={false} />
             <XAxis
               dataKey="label"
@@ -108,12 +108,14 @@ export function MonthlyComparisonChart({ rows }: Props) {
               fill="var(--color-income)"
               radius={[4, 4, 0, 0]}
               isAnimationActive={false}
+              barSize={18}
             />
             <Bar
               dataKey="expense"
               fill="var(--color-expense)"
               radius={[4, 4, 0, 0]}
               isAnimationActive={false}
+              barSize={18}
             />
           </BarChart>
         </ChartContainer>
@@ -128,6 +130,10 @@ export function MonthlyComparisonChart({ rows }: Props) {
         <p className="mt-1 text-sm">{trendMessage}</p>
       </div>
 
+      <details className="mt-4">
+        <summary className="cursor-pointer py-3 text-sm font-semibold">
+          Xem bảng số liệu từng tháng
+        </summary>
       <div
         role="region"
         aria-label="Bảng thu chi từng tháng (cuộn ngang nếu cần)"
@@ -166,6 +172,7 @@ export function MonthlyComparisonChart({ rows }: Props) {
           </tbody>
         </table>
       </div>
+      </details>
     </section>
   );
 }

@@ -85,7 +85,7 @@ export function WishlistForm({ item, onSaved }: Props) {
     <form
       onSubmit={handleSubmit}
       aria-labelledby={`${prefix}-heading`}
-      className="grid gap-4 rounded-xl border border-zinc-400/30 p-5"
+      className="grid gap-4 rounded-2xl bg-card p-5 text-card-foreground"
     >
       <h2 id={`${prefix}-heading`} className="text-xl font-semibold">
         {editing ? "Sửa món đồ" : "Thêm món đồ mong muốn"}
@@ -217,7 +217,7 @@ export function WishlistForm({ item, onSaved }: Props) {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-blue-700 p-3 font-medium text-white disabled:opacity-50"
+        className="rounded-lg bg-primary p-3 font-medium text-primary-foreground disabled:opacity-50"
       >
         {pending
           ? "Đang xử lý..."

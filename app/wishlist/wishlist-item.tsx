@@ -41,7 +41,7 @@ export function WishlistItem({
       </div>
 
       <div className="flex justify-between text-sm">
-        <span>Tiến độ tiết kiệm</span>
+        <span>{progress === 100 ? "Đủ tiền rồi!" : "Tiến độ tiết kiệm"}</span>
         <span className="font-medium">{progress}%</span>
       </div>
 
@@ -49,7 +49,7 @@ export function WishlistItem({
         value={progress}
         max={100}
         aria-label={`Tiến độ tiết kiệm cho ${item.name}`}
-        className="h-3 w-full accent-blue-700 dark:accent-blue-400"
+        className="h-3 w-full appearance-none overflow-hidden rounded-full bg-border [&::-moz-progress-bar]:bg-status-success [&::-webkit-progress-bar]:bg-border [&::-webkit-progress-value]:bg-status-success"
       />
     </div>
   );
