@@ -29,7 +29,7 @@ export function ThemeSelector() {
           value={selected}
           onChange={(event) => setTheme(event.target.value)}
           disabled={!hydrated}
-          className="flex items-center justify-between gap-2 whitespace-nowrap text-sm"
+          className="min-h-11 rounded-lg border border-input bg-background px-3 py-2 text-foreground disabled:opacity-50"
         >
           <option value="light">Sáng</option>
           <option value="dark">Tối</option>

@@ -77,10 +77,11 @@ export default async function WishlistPage() {
           {formatVND(balance)}
         </p>
       </section>
-
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[360px_1fr]">
       <WishlistForm />
 
       <WishlistList items={items} balance={balance} />
+      </div>
     </main>
     </AppShell>
   );
