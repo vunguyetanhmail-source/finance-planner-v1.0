@@ -19,23 +19,23 @@ import type { Category } from "@/generated/prisma/enums";
 const chartConfig = {
   FOOD: {
     label: "Ăn uống",
-    color: "#16a34a",
+    color: "#2f86dd",
   },
   TRANSPORT: {
     label: "Di chuyển",
-    color: "#2563eb",
+    color: "#0f9d9d",
   },
   ENTERTAINMENT: {
     label: "Giải trí",
-    color: "#9333ea",
+    color: "#a16207",
   },
   SHOPPING: {
     label: "Mua sắm",
-    color: "#db2777",
+    color: "#d8508a",
   },
   BILLS: {
     label: "Hóa đơn",
-    color: "#ea580c",
+    color: "#7c68dc",
   },
   SALARY: {
     label: "Lương",
@@ -43,7 +43,7 @@ const chartConfig = {
   },
   INVESTMENT: {
     label: "Đầu tư",
-    color: "#ca8a04",
+    color: "#c98f0a",
   },
   OTHER: {
     label: "Khác",
@@ -73,7 +73,7 @@ export function ExpenseChart({ expenses }: Props) {
   }));
 
   return (
-    <section className="rounded-xl border border-zinc-400/30 p-5">
+    <section className="rounded-2xl bg-card p-5 text-card-foreground">
       <h2 className="text-xl font-semibold">
         Chi tiêu theo danh mục – Tháng này
       </h2>
@@ -92,7 +92,7 @@ export function ExpenseChart({ expenses }: Props) {
             {formatVND(total)}
           </p>
 
-          <div className="mt-6 grid items-center gap-6 lg:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-6">
             <ChartContainer
               config={chartConfig}
               className="mx-auto h-[260px] w-full max-w-sm"
@@ -123,8 +123,9 @@ export function ExpenseChart({ expenses }: Props) {
                   data={chartData}
                   dataKey="amount"
                   nameKey="category"
-                  outerRadius="85%"
-                  stroke="var(--background)"
+                  innerRadius="60%"
+                  outerRadius="95%"
+                  stroke="var(--card)"
                   strokeWidth={2}
                   isAnimationActive={false}
                 />

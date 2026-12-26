@@ -85,7 +85,7 @@ export function WishlistForm({ item, onSaved }: Props) {
     <form
       onSubmit={handleSubmit}
       aria-labelledby={`${prefix}-heading`}
-      className="grid gap-4 rounded-xl border border-zinc-400/30 p-5"
+      className="grid gap-4 rounded-2xl bg-card p-5 text-card-foreground"
     >
       <h2 id={`${prefix}-heading`} className="text-xl font-semibold">
         {editing ? "Sửa món đồ" : "Thêm món đồ mong muốn"}

@@ -68,7 +68,7 @@ export default async function WishlistPage() {
         <p>Mục tiêu tiết kiệm của {user.name}</p>
       </header>
 
-      <section className="rounded-xl border border-zinc-400/30 p-5">
+      <section className="rounded-2xl bg-card p-5 text-card-foreground">
         <h2 className="text-sm opacity-70">
           Số dư hiện tại
         </h2>

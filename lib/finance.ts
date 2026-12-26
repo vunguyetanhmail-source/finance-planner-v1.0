@@ -225,3 +225,16 @@ export function getSpendingTrend(
     changeRatio: previousExpense > 0 ? difference / previousExpense : null,
   };
 }
+
+// Bỏ các tháng trống ở đầu để biểu đồ không bị hụt, luôn giữ ít nhất 2 tháng.
+export function trimLeadingEmptyMonths(
+  rows: readonly MonthlyReportRow[],
+): MonthlyReportRow[] {
+  const first = rows.findIndex(
+    (row) => row.income > 0 || row.expense > 0,
+  );
+
+  if (first === -1) return [...rows];
+
+  return rows.slice(Math.max(0, Math.min(first, rows.length - 2)));
+}
