@@ -290,10 +290,10 @@ Kết quả kiểm thử sửa lỗi form và giao diện mới trên local (26/
 - [x] Light/Dark Mode bằng next-themes.
 - [x] Kiểm thử Light/Dark Mode trên development.
 - [x] Giao diện mới: menu chung, bố cục hai cột và hỗ trợ màn hình điện thoại.
-- [ ] Kiểm thử Light/Dark Mode trên production.
+- [x] Kiểm thử Light/Dark Mode trên production.
 - [x] Rà soát Accessibility.
 - [x] Hoàn thiện README.md và AI_LOG.md.
-- [ ] Kiểm thử nghiệm thu v1.0 trên production.
+- [x] Kiểm thử nghiệm thu v1.0 trên production.
 - [x] GitHub Actions CI xanh cho bản phát hành cuối.
 - [x] Git tag v1.0.
 
